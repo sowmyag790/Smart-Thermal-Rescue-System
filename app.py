@@ -12,8 +12,10 @@ st.set_page_config(
 )
 
 # Load model
-MODEL_PATH = "/content/drive/MyDrive/Thermal_Rescue_Project/training_runs/thermal_yolov8/weights/best.pt"
-model = YOLO(MODEL_PATH)
+from pathlib import Path
+
+MODEL_PATH = Path(__file__).parent / "best.pt"
+model = YOLO(str(MODEL_PATH))
 
 # Dashboard title
 st.title("🚨 Smart Thermal Rescue System")
