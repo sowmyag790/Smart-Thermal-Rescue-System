@@ -184,4 +184,4 @@ st.divider()
 st.caption(
     "AI Thermal Rescue | YOLO-based Thermal Human Detection"
 )
-```
+
