@@ -1,187 +1,598 @@
-
 import streamlit as st
 from ultralytics import YOLO
 from PIL import Image
 import numpy as np
 from pathlib import Path
 import pandas as pd
+from datetime import datetime
 
-# Page configuration
+# ---------------- PAGE CONFIG ----------------
+
 st.set_page_config(
     page_title="AI Thermal Rescue",
     page_icon="🚨",
     layout="wide"
 )
 
-# Load model
+# ---------------- CUSTOM DESIGN ----------------
+
+st.markdown("""
+<style>
+
+.stApp {
+    background: linear-gradient(135deg, #071426, #0D2038);
+    color: #F1F5F9;
+}
+
+[data-testid="stSidebar"] {
+    background: #09182B;
+    border-right: 1px solid #183653;
+}
+
+[data-testid="stSidebar"] h1 {
+    color: #00D4FF;
+}
+
+h1, h2, h3 {
+    color: #EAF6FF;
+}
+
+p, label {
+    color: #B9C9DA;
+}
+
+.metric-card {
+    background: linear-gradient(145deg, #132B46, #0C2038);
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #214563;
+    margin-bottom: 15px;
+}
+
+.metric-title {
+    color: #9BB4CA;
+    font-size: 14px;
+}
+
+.metric-value {
+    color: #00D4FF;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(110deg, #123B61, #075985);
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 34px;
+}
+
+.hero p {
+    color: #D5F3FF;
+    font-size: 16px;
+}
+
+.stButton button {
+    background: #0077B6;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 22px;
+    font-weight: bold;
+}
+
+.stButton button:hover {
+    background: #00A8E8;
+    color: white;
+}
+
+section[data-testid="stFileUploader"] {
+    background: #102943;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px dashed #00BFEA;
+}
+
+div[data-testid="stExpander"] {
+    background: #10243B;
+    border: 1px solid #244966;
+    border-radius: 10px;
+}
+
+hr {
+    border-color: #24435E;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# ---------------- LOAD MODEL ----------------
+
 MODEL_PATH = Path(__file__).parent / "best.pt"
+
 
 @st.cache_resource
 def load_model():
     return YOLO(str(MODEL_PATH))
 
+
 model = load_model()
 
-# Dashboard title
-st.title("🚨 AI Thermal Rescue")
-st.write("AI-powered human detection using thermal images")
 
-st.divider()
+# ---------------- SESSION STORAGE ----------------
 
-# Multiple image upload
-uploaded_files = st.file_uploader(
-    "Upload Thermal Images (Select 100+ images together)",
-    type=["jpg", "jpeg", "png"],
-    accept_multiple_files=True
-)
+if "summary" not in st.session_state:
+    st.session_state.summary = []
 
-if uploaded_files:
+if "results_images" not in st.session_state:
+    st.session_state.results_images = {}
 
-    st.success(f"✅ {len(uploaded_files)} thermal images selected.")
+if "processed" not in st.session_state:
+    st.session_state.processed = False
 
-    if st.button("🚨 Start Batch Detection", type="primary"):
 
-        total_images = len(uploaded_files)
-        progress_bar = st.progress(0)
-        status_text = st.empty()
+# ---------------- SIDEBAR ----------------
 
+with st.sidebar:
+
+    st.markdown("# 🚨 AI THERMAL")
+    st.caption("RESCUE INTELLIGENCE SYSTEM")
+
+    st.divider()
+
+    page = st.radio(
+        "NAVIGATION",
+        [
+            "Overview",
+            "Batch Detection",
+            "Detection Review",
+            "Model Performance",
+            "Mission Reports"
+        ]
+    )
+
+    st.divider()
+
+    st.markdown("### SYSTEM STATUS")
+
+    st.success("AI Model Loaded")
+
+    st.caption("YOLO-based thermal human detection")
+
+    st.divider()
+
+    st.caption("AI Thermal Rescue | 2026")
+
+
+# ---------------- HEADER ----------------
+
+st.markdown("""
+<div class="hero">
+    <h1>🚨 AI THERMAL RESCUE</h1>
+    <p>Intelligent Thermal Human Detection & Disaster Rescue Support Platform</p>
+</div>
+""", unsafe_allow_html=True)
+
+
+# ---------------- METRIC CARD FUNCTION ----------------
+
+def metric_card(title, value):
+
+    st.markdown(f"""
+    <div class="metric-card">
+        <div class="metric-title">{title}</div>
+        <div class="metric-value">{value}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# ---------------- OVERVIEW PAGE ----------------
+
+if page == "Overview":
+
+    st.subheader("Command Centre Overview")
+
+    summary = st.session_state.summary
+
+    if summary:
+
+        df = pd.DataFrame(summary)
+
+        total_images = len(df)
+        total_persons = pd.to_numeric(
+            df["Persons Detected"], errors="coerce"
+        ).fillna(0).sum()
+
+        detected_images = sum(
+            1 for x in summary
+            if isinstance(x["Persons Detected"], (int, float))
+            and x["Persons Detected"] > 0
+        )
+
+    else:
+
+        total_images = 0
         total_persons = 0
-        images_with_persons = 0
-        summary = []
+        detected_images = 0
 
-        st.subheader("Batch Detection Results")
+    c1, c2, c3, c4 = st.columns(4)
 
-        for index, uploaded_file in enumerate(uploaded_files):
+    with c1:
+        metric_card("IMAGES PROCESSED", total_images)
 
-            try:
-                image = Image.open(uploaded_file).convert("RGB")
+    with c2:
+        metric_card("PERSON DETECTIONS", int(total_persons))
 
-                # YOLO prediction
-                results = model.predict(
-                    source=np.array(image),
-                    conf=0.25,
-                    imgsz=640,
-                    verbose=False
-                )
+    with c3:
+        metric_card("IMAGES WITH DETECTIONS", detected_images)
 
-                result = results[0]
-                person_count = len(result.boxes)
+    with c4:
+        metric_card(
+            "IMAGES REQUIRING REVIEW",
+            detected_images
+        )
 
-                total_persons += person_count
+    st.divider()
 
-                if person_count > 0:
-                    images_with_persons += 1
+    st.subheader("Rescue Operations")
 
-                # Annotated image
-                annotated_image = result.plot()[:, :, ::-1]
+    col1, col2 = st.columns(2)
 
-                # Priority status
-                if person_count == 0:
-                    alert = "No detection"
-                elif person_count <= 2:
-                    alert = "Rescue review required"
-                else:
-                    alert = "High priority"
+    with col1:
 
-                summary.append({
-                    "Image": uploaded_file.name,
-                    "Persons Detected": person_count,
-                    "Status": alert
-                })
+        st.markdown("### 📸 Batch Thermal Detection")
 
-                # Display individual results
-                with st.expander(
-                    f"Image {index + 1}: {uploaded_file.name} "
-                    f"— {person_count} person(s)",
-                    expanded=False
-                ):
+        st.write(
+            "Upload multiple thermal images and automatically "
+            "identify possible human presence."
+        )
 
-                    col1, col2 = st.columns(2)
+        if st.button("Open Batch Detection"):
 
-                    with col1:
-                        st.image(
-                            image,
-                            caption="Original Thermal Image",
-                            use_container_width=True
-                        )
+            st.session_state.page_request = "Batch Detection"
+            st.rerun()
 
-                    with col2:
-                        st.image(
-                            annotated_image,
-                            caption="AI Detection Result",
-                            use_container_width=True
-                        )
+    with col2:
 
-                    st.metric("Detected Persons", person_count)
+        st.markdown("### 📊 Detection Analytics")
+
+        st.write(
+            "Review image-wise detection results and "
+            "download rescue mission reports."
+        )
+
+        if st.button("Open Mission Reports"):
+
+            st.session_state.page_request = "Mission Reports"
+            st.rerun()
+
+    st.divider()
+
+    st.subheader("Recent Detection Activity")
+
+    if summary:
+
+        st.dataframe(
+            pd.DataFrame(summary),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+
+        st.info(
+            "No detection activity yet. "
+            "Start by uploading thermal images."
+        )
+
+
+# ---------------- BATCH DETECTION PAGE ----------------
+
+elif page == "Batch Detection":
+
+    st.subheader("📸 Batch Thermal Image Detection")
+
+    st.write(
+        "Upload multiple thermal images for automated "
+        "human detection."
+    )
+
+    uploaded_files = st.file_uploader(
+        "Select Thermal Images",
+        type=["jpg", "jpeg", "png"],
+        accept_multiple_files=True
+    )
+
+    if uploaded_files:
+
+        st.success(
+            f"{len(uploaded_files)} images selected successfully."
+        )
+
+        if st.button("🚨 Start Batch Detection", type="primary"):
+
+            total_images = len(uploaded_files)
+
+            progress = st.progress(0)
+
+            status = st.empty()
+
+            summary = []
+            results_images = {}
+
+            for index, file in enumerate(uploaded_files):
+
+                try:
+
+                    image = Image.open(file).convert("RGB")
+
+                    results = model.predict(
+                        source=np.array(image),
+                        conf=0.25,
+                        imgsz=640,
+                        verbose=False
+                    )
+
+                    result = results[0]
+
+                    person_count = len(result.boxes)
+
+                    confidences = [
+                        float(box.conf[0])
+                        for box in result.boxes
+                    ]
+
+                    avg_confidence = (
+                        sum(confidences) / len(confidences)
+                        if confidences else 0
+                    )
 
                     if person_count == 0:
-                        st.info("No person detected.")
+
+                        priority = "No detection"
 
                     elif person_count <= 2:
-                        st.warning(
-                            "🚨 PERSON DETECTED - Potential rescue required"
-                        )
+
+                        priority = "Review required"
 
                     else:
-                        st.error(
-                            "🚨 MULTIPLE PERSONS DETECTED - High-priority alert"
-                        )
 
-                    if person_count > 0:
-                        st.write("Detection Confidence")
+                        priority = "High priority"
 
-                        for i, box in enumerate(result.boxes):
-                            confidence = float(box.conf[0])
-                            st.write(
-                                f"Person {i + 1}: {confidence:.2%}"
-                            )
+                    summary.append({
 
-            except Exception as e:
-                st.error(f"Error processing {uploaded_file.name}: {e}")
+                        "Image": file.name,
 
-                summary.append({
-                    "Image": uploaded_file.name,
-                    "Persons Detected": "Error",
-                    "Status": "Processing failed"
-                })
+                        "Persons Detected": person_count,
 
-            # Update progress
-            progress_bar.progress((index + 1) / total_images)
+                        "Average Confidence": round(
+                            avg_confidence * 100, 2
+                        ),
 
-            status_text.write(
-                f"Processing image {index + 1} of {total_images}"
-            )
+                        "Status": priority
 
-        # Final summary
-        status_text.success("✅ Batch processing completed!")
+                    })
+
+                    results_images[file.name] = {
+
+                        "original": image,
+
+                        "annotated": result.plot()[:, :, ::-1],
+
+                        "confidences": confidences,
+
+                        "count": person_count,
+
+                        "status": priority
+
+                    }
+
+                except Exception as e:
+
+                    summary.append({
+
+                        "Image": file.name,
+
+                        "Persons Detected": "Error",
+
+                        "Average Confidence": 0,
+
+                        "Status": "Processing failed"
+
+                    })
+
+                progress.progress(
+                    (index + 1) / total_images
+                )
+
+                status.write(
+                    f"Processing {index + 1} / {total_images}"
+                )
+
+            st.session_state.summary = summary
+
+            st.session_state.results_images = results_images
+
+            st.session_state.processed = True
+
+            status.success("✅ Batch processing completed!")
+
+            st.rerun()
+
+    # DISPLAY SAVED RESULTS
+
+    if st.session_state.processed:
 
         st.divider()
-        st.header("📊 Overall Rescue Summary")
 
-        col1, col2, col3 = st.columns(3)
+        st.subheader("Detection Summary")
 
-        col1.metric("Images Processed", total_images)
-        col2.metric("Images With Detections", images_with_persons)
-        col3.metric("Total Person Detections", total_persons)
+        df = pd.DataFrame(st.session_state.summary)
 
-        st.subheader("Image-wise Detection Report")
+        valid_counts = pd.to_numeric(
+            df["Persons Detected"], errors="coerce"
+        )
 
-        summary_df = pd.DataFrame(summary)
-        st.dataframe(summary_df, use_container_width=True)
+        total_persons = int(valid_counts.sum())
 
-        # Download report
-        csv = summary_df.to_csv(index=False).encode("utf-8")
+        detected_images = int(
+            (valid_counts > 0).sum()
+        )
+
+        c1, c2, c3 = st.columns(3)
+
+        with c1:
+            metric_card("IMAGES PROCESSED", len(df))
+
+        with c2:
+            metric_card("PERSON DETECTIONS", total_persons)
+
+        with c3:
+            metric_card("IMAGES WITH DETECTIONS", detected_images)
+
+        st.dataframe(
+            df,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.subheader("Individual Detection Results")
+
+        for name, data in st.session_state.results_images.items():
+
+            with st.expander(
+                f"{name} | {data['count']} person(s)"
+            ):
+
+                col1, col2 = st.columns(2)
+
+                with col1:
+
+                    st.image(
+                        data["original"],
+                        caption="Original Image",
+                        use_container_width=True
+                    )
+
+                with col2:
+
+                    st.image(
+                        data["annotated"],
+                        caption="AI Detection",
+                        use_container_width=True
+                    )
+
+                st.write("Priority:", data["status"])
+
+                for i, confidence in enumerate(
+                    data["confidences"]
+                ):
+
+                    st.write(
+                        f"Person {i+1}: {confidence:.2%}"
+                    )
+
+
+# ---------------- DETECTION REVIEW PAGE ----------------
+
+elif page == "Detection Review":
+
+    st.subheader("🔍 Detection Review Centre")
+
+    if st.session_state.results_images:
+
+        for name, data in st.session_state.results_images.items():
+
+            if data["count"] > 0:
+
+                with st.expander(
+                    f"{name} | {data['count']} detection(s)"
+                ):
+
+                    st.image(
+                        data["annotated"],
+                        use_container_width=True
+                    )
+
+                    st.write("Review status:", data["status"])
+
+                    for i, confidence in enumerate(
+                        data["confidences"]
+                    ):
+
+                        st.write(
+                            f"Person {i+1}: {confidence:.2%}"
+                        )
+
+    else:
+
+        st.info("Process thermal images to see detection results.")
+
+
+# ---------------- MODEL PERFORMANCE PAGE ----------------
+
+elif page == "Model Performance":
+
+    st.subheader("📊 Model Performance Analysis")
+
+    st.write(
+        "Evaluation metrics should be calculated using "
+        "the labelled test dataset."
+    )
+
+    st.info(
+        "Precision, Recall, F1-score, mAP@0.5 and "
+        "mAP@0.5:0.95 will be displayed here after "
+        "test-set evaluation."
+    )
+
+
+# ---------------- MISSION REPORT PAGE ----------------
+
+elif page == "Mission Reports":
+
+    st.subheader("📑 Rescue Mission Reports")
+
+    if st.session_state.summary:
+
+        df = pd.DataFrame(st.session_state.summary)
+
+        st.dataframe(
+            df,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        csv = df.to_csv(index=False).encode("utf-8")
 
         st.download_button(
-            "📥 Download Detection Report",
+            "📥 Download CSV Report",
             data=csv,
-            file_name="thermal_rescue_report.csv",
+            file_name="AI_Thermal_Rescue_Report.csv",
             mime="text/csv"
         )
 
+    else:
+
+        st.info(
+            "No reports available. "
+            "Complete a batch detection first."
+        )
+
+
+# ---------------- FOOTER ----------------
+
 st.divider()
 
-st.caption(
-    "AI Thermal Rescue | YOLO-based Thermal Human Detection"
+st.markdown(
+    "<center style='color:#7894AC;'>"
+    "AI THERMAL RESCUE | Intelligent Disaster Rescue Support"
+    "</center>",
+    unsafe_allow_html=True
 )
-
