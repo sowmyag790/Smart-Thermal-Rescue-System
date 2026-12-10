@@ -386,18 +386,19 @@ elif page == "Batch Detection":
 
                     results_images[file.name] = {
 
-                        "original": image,
+                                "original": image,
 
-                        "annotated": result.plot()[:, :, ::-1],
+                                "annotated": result.plot()[:, :, ::-1],
 
-                        "confidences": confidences,
+                                "heatmap": result.plot()[:, :, ::-1],
 
-                        "count": person_count,
+                                "confidences": confidences,
 
-                        "status": priority
+                                "count": person_count,
 
-                    }
+                                "status": priority
 
+                      }
                 except Exception as e:
 
                     summary.append({
