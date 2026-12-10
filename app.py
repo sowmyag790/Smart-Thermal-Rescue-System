@@ -543,6 +543,46 @@ elif page == "Detection Review":
 
 # ---------------- MODEL PERFORMANCE PAGE ----------------
 
+# ---------------- THERMAL HEATMAP PAGE ----------------
+
+elif page == "Thermal Heatmap":
+
+    st.subheader("🌡️ Thermal Detection Heatmap")
+
+    st.write(
+        "Visual representation of AI-detected human regions "
+        "in uploaded thermal images."
+    )
+
+    if st.session_state.results_images:
+
+        for name, data in st.session_state.results_images.items():
+
+            if data["count"] > 0:
+
+                with st.expander(name):
+
+                    col1, col2 = st.columns(2)
+
+                    with col1:
+                        st.image(
+                            data["original"],
+                            caption="Original Thermal Image",
+                            use_container_width=True
+                        )
+
+                    with col2:
+                        st.image(
+                            data["heatmap"],
+                            caption="Detected Human Regions",
+                            use_container_width=True
+                        )
+
+            else:
+                st.info(f"No person detected in {name}")
+
+    else:
+        st.warning("Please process images in Batch Detection first.")
 elif page == "Model Performance":
 
     st.subheader("📊 Model Performance Analysis")
