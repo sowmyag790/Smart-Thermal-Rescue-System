@@ -160,7 +160,7 @@ with st.sidebar:
         "Mission Reports",
         "Settings"
     ]
-)
+ )
 
     st.divider()
 
