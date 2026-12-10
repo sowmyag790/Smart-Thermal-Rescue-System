@@ -146,21 +146,21 @@ with st.sidebar:
 
     st.divider()
 
-   page = st.radio(
-    "NAVIGATION",
-    [
-        "Overview",
-        "Batch Detection",
-        "Detection Review",
-        "Thermal Heatmap",
-        "Uncertainty Analysis",
-        "Duplicate Detection",
-        "Model Performance",
-        "Error Analysis",
-        "Mission Reports",
-        "Settings"
-    ]
- )
+    page = st.radio(
+        "NAVIGATION",
+        [
+            "Overview",
+            "Batch Detection",
+            "Detection Review",
+            "Thermal Heatmap",
+            "Uncertainty Analysis",
+            "Duplicate Detection",
+            "Model Performance",
+            "Error Analysis",
+            "Mission Reports",
+            "Settings"
+        ]
+    )
 
     st.divider()
 
