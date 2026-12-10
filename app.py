@@ -573,7 +573,7 @@ elif page == "Thermal Heatmap":
 
                     with col2:
                         st.image(
-                            data["heatmap"],
+                            data.get("heatmap", data["annotated"]),
                             caption="Detected Human Regions",
                             use_container_width=True
                         )
