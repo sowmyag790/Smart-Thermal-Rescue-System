@@ -262,6 +262,18 @@ if not st.session_state.authenticated:
                     st.error(f"Sign up failed: {e}")
 
     st.stop()
+    # ---------------- ADMIN DATABASE CONNECTION ----------------
+
+if (
+    st.session_state.get("authenticated", False)
+    and st.session_state.auth_user.email.lower()
+    == st.secrets["ADMIN_EMAIL"].lower()
+):
+    if "admin_supabase" not in st.session_state:
+        st.session_state.admin_supabase = create_client(
+            st.secrets["SUPABASE_URL"],
+            st.secrets["SUPABASE_SERVICE_ROLE_KEY"]
+        )
 MODEL_PATH = Path(__file__).parent / "best.pt"
 
 
