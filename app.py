@@ -164,9 +164,6 @@ if not st.session_state.show_app:
     """, unsafe_allow_html=True)
 
     st.stop()
-    ```python
-# ---------------- USER AUTHENTICATION ----------------
-```python
 # ---------------- USER AUTHENTICATION ----------------
 
 if "authenticated" not in st.session_state:
@@ -250,7 +247,6 @@ if not st.session_state.authenticated:
                     st.error(f"Sign up failed: {e}")
 
     st.stop()
-```
 MODEL_PATH = Path(__file__).parent / "best.pt"
 
 
