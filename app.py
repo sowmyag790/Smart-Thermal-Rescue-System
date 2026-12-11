@@ -178,13 +178,16 @@ if not st.session_state.authenticated:
     login_tab, signup_tab = st.tabs(["Login", "Create Account"])
 
     # LOGIN
+    
     with login_tab:
         with st.form("login_form"):
             login_email = st.text_input("Email Address")
             login_password = st.text_input("Password", type="password")
-            login_button = st.form_submit_button("Login", use_container_width=True)
+            login_button = st.form_submit_button(
+                "Login", use_container_width=True
+            )
 
-                if login_button:
+        if login_button:
             try:
                 response = supabase.auth.sign_in_with_password({
                     "email": login_email,
@@ -210,6 +213,7 @@ if not st.session_state.authenticated:
 
             except Exception as e:
                 st.error(f"Login failed: {e}")
+
     # SIGN UP
     with signup_tab:
         with st.form("signup_form"):
