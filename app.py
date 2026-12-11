@@ -113,7 +113,49 @@ hr {
 
 
 # ---------------- LOAD MODEL ----------------
+# PUBLIC LANDING PAGE
+if "show_app" not in st.session_state:
+    st.session_state.show_app = False
 
+if not st.session_state.show_app:
+
+    st.markdown("""
+        <div style="text-align:center; padding:65px 15px 25px;">
+            <h1 style="font-size:48px; color:#00D4FF;">
+                🚨 AI THERMAL RESCUE
+            </h1>
+            <h3 style="color:white;">
+                AI-Powered Human Detection Using Thermal Images
+            </h3>
+            <p style="font-size:18px; color:#B8C7D9; max-width:750px;
+                      margin:auto;">
+                An intelligent rescue-support system that analyzes
+                thermal images to identify people in challenging
+                environments and support search-and-rescue operations.
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    col1, col2, col3 = st.columns([1, 2, 1])
+
+    with col2:
+        if st.button("🚀 Explore AI Thermal Rescue", use_container_width=True):
+            st.session_state.show_app = True
+            st.rerun()
+
+    st.markdown("""
+        <div style="text-align:center; padding:35px;">
+            <h3 style="color:#00D4FF;">Our Key Features</h3>
+            <p style="color:#B8C7D9;">
+                Human Detection | Batch Image Analysis |
+                Thermal Visualization | Mission Reports
+            </p>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.stop()
 MODEL_PATH = Path(__file__).parent / "best.pt"
 
 
