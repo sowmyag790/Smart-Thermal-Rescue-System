@@ -192,9 +192,20 @@ if not st.session_state.authenticated:
                 })
 
                 st.session_state.authenticated = True
-                st.session_state.auth_user = response.user
-                st.success("Login successful!")
-                st.rerun()
+st.session_state.auth_user = response.user
+
+# Record login activity
+try:
+    supabase.table("access_logs").insert({
+        "user_id": response.user.id,
+        "email": response.user.email,
+        "event": "login"
+    }).execute()
+except Exception as e:
+    st.warning(f"Login activity could not be recorded: {e}")
+
+st.success("Login successful!")
+st.rerun()
 
             except Exception as e:
                 st.error(f"Login failed: {e}")
