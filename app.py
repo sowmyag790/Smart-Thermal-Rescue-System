@@ -184,7 +184,7 @@ if not st.session_state.authenticated:
             login_password = st.text_input("Password", type="password")
             login_button = st.form_submit_button("Login", use_container_width=True)
 
-        if login_button:
+                if login_button:
             try:
                 response = supabase.auth.sign_in_with_password({
                     "email": login_email,
@@ -192,24 +192,24 @@ if not st.session_state.authenticated:
                 })
 
                 st.session_state.authenticated = True
-st.session_state.auth_user = response.user
+                st.session_state.auth_user = response.user
 
-# Record login activity
-try:
-    supabase.table("access_logs").insert({
-        "user_id": response.user.id,
-        "email": response.user.email,
-        "event": "login"
-    }).execute()
-except Exception as e:
-    st.warning(f"Login activity could not be recorded: {e}")
+                # Record login activity
+                try:
+                    supabase.table("access_logs").insert({
+                        "user_id": response.user.id,
+                        "email": response.user.email,
+                        "event": "login"
+                    }).execute()
 
-st.success("Login successful!")
-st.rerun()
+                except Exception as e:
+                    st.error(f"Activity logging failed: {e}")
+
+                st.success("Login successful!")
+                st.rerun()
 
             except Exception as e:
                 st.error(f"Login failed: {e}")
-
     # SIGN UP
     with signup_tab:
         with st.form("signup_form"):
