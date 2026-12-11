@@ -321,12 +321,34 @@ with st.sidebar:
             "Settings",
             "Admin Dashboard"
         ]
-    )
+        )
+
+    st.divider()
+
+    # LOGOUT BUTTON
+    if st.button("🚪 Logout", use_container_width=True):
+
+        try:
+            supabase.table("access_logs").insert({
+                "user_id": st.session_state.auth_user.id,
+                "email": st.session_state.auth_user.email,
+                "event": "logout"
+            }).execute()
+
+        except Exception as e:
+            st.warning(f"Logout activity logging failed: {e}")
+
+        supabase.auth.sign_out()
+
+        st.session_state.pop("admin_supabase", None)
+        st.session_state.pop("auth_user", None)
+        st.session_state["authenticated"] = False
+
+        st.rerun()
 
     st.divider()
 
     st.markdown("### SYSTEM STATUS")
-
     st.success("AI Model Loaded")
 
     st.caption("YOLO-based thermal human detection")
