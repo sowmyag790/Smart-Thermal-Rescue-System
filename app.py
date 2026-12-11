@@ -318,7 +318,8 @@ with st.sidebar:
             "Model Performance",
             "Error Analysis",
             "Mission Reports",
-            "Settings"
+            "Settings",
+            "Admin Dashboard"
         ]
     )
 
