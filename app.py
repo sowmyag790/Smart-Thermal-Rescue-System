@@ -164,6 +164,93 @@ if not st.session_state.show_app:
     """, unsafe_allow_html=True)
 
     st.stop()
+    ```python
+# ---------------- USER AUTHENTICATION ----------------
+```python
+# ---------------- USER AUTHENTICATION ----------------
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+
+    st.title("🔐 AI Thermal Rescue")
+    st.subheader("Login or Create Your Account")
+    st.write("Please sign in to access the AI Thermal Rescue dashboard.")
+
+    login_tab, signup_tab = st.tabs(["Login", "Create Account"])
+
+    # LOGIN
+    with login_tab:
+        with st.form("login_form"):
+            login_email = st.text_input("Email Address")
+            login_password = st.text_input("Password", type="password")
+            login_button = st.form_submit_button("Login", use_container_width=True)
+
+        if login_button:
+            try:
+                response = supabase.auth.sign_in_with_password({
+                    "email": login_email,
+                    "password": login_password
+                })
+
+                st.session_state.authenticated = True
+                st.session_state.auth_user = response.user
+                st.success("Login successful!")
+                st.rerun()
+
+            except Exception as e:
+                st.error(f"Login failed: {e}")
+
+    # SIGN UP
+    with signup_tab:
+        with st.form("signup_form"):
+            signup_email = st.text_input("Email Address", key="signup_email")
+            signup_password = st.text_input(
+                "Create Password",
+                type="password",
+                key="signup_password"
+            )
+            confirm_password = st.text_input(
+                "Confirm Password",
+                type="password"
+            )
+
+            signup_button = st.form_submit_button(
+                "Create Account",
+                use_container_width=True
+            )
+
+        if signup_button:
+            if signup_password != confirm_password:
+                st.error("Passwords do not match.")
+
+            elif len(signup_password) < 6:
+                st.error("Password must contain at least 6 characters.")
+
+            else:
+                try:
+                    response = supabase.auth.sign_up({
+                        "email": signup_email,
+                        "password": signup_password
+                    })
+
+                    if response.session:
+                        st.session_state.authenticated = True
+                        st.session_state.auth_user = response.user
+                        st.success("Account created successfully!")
+                        st.rerun()
+                    else:
+                        st.success(
+                            "Account created! Please check your email "
+                            "to confirm your account, then log in."
+                        )
+
+                except Exception as e:
+                    st.error(f"Sign up failed: {e}")
+
+    st.stop()
+```
 MODEL_PATH = Path(__file__).parent / "best.pt"
 
 
