@@ -1,5 +1,6 @@
 import streamlit as st
 from ultralytics import YOLO
+from supabase import create_client
 from PIL import Image
 import numpy as np
 from pathlib import Path
