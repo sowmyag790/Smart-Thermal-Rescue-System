@@ -459,7 +459,83 @@ if page == "Overview":
 
 
 # ---------------- BATCH DETECTION PAGE ----------------
+elif page == "Admin Dashboard":
 
+    st.subheader("🔐 Admin Dashboard")
+
+    # Verify administrator
+    if st.session_state.auth_user.email.lower() != st.secrets["ADMIN_EMAIL"].lower():
+
+        st.error("Access denied. Admin privileges required.")
+
+    else:
+
+        st.success("Administrator access verified.")
+
+        try:
+            admin_db = st.session_state.admin_supabase
+
+            # Registered users
+            users_response = admin_db.auth.admin.list_users()
+
+            users = getattr(users_response, "users", users_response)
+
+            user_data = []
+
+            for user in users:
+                user_data.append({
+                    "Email": user.email,
+                    "Registered On": str(user.created_at)
+                })
+
+            # Login history
+            logs_response = (
+                admin_db.table("access_logs")
+                .select("email,event,login_time")
+                .order("login_time", desc=True)
+                .limit(100)
+                .execute()
+            )
+
+            logs = logs_response.data
+
+            # Dashboard metrics
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.metric("TOTAL REGISTERED USERS", len(user_data))
+
+            with col2:
+                st.metric("TOTAL LOGIN RECORDS", len(logs))
+
+            st.divider()
+
+            st.subheader("👥 Registered Users")
+
+            if user_data:
+                st.dataframe(
+                    pd.DataFrame(user_data),
+                    use_container_width=True,
+                    hide_index=True
+                )
+            else:
+                st.info("No registered users found.")
+
+            st.divider()
+
+            st.subheader("🕒 Recent Login Activity")
+
+            if logs:
+                st.dataframe(
+                    pd.DataFrame(logs),
+                    use_container_width=True,
+                    hide_index=True
+                )
+            else:
+                st.info("No login activity found.")
+
+        except Exception as e:
+            st.error(f"Admin dashboard error: {e}")
 elif page == "Batch Detection":
 
     st.subheader("📸 Batch Thermal Image Detection")
