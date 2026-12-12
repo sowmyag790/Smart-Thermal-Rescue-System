@@ -319,7 +319,7 @@ if (
             st.secrets["SUPABASE_URL"],
             st.secrets["SUPABASE_SERVICE_ROLE_KEY"]
         )
-MODEL_PATH = Path(__file__).parent / "best.pt"
+MODEL_PATH = Path(__file__).parent / "best_improved.pt"
 
 
 @st.cache_resource
