@@ -835,33 +835,57 @@ elif page == "Detection Review":
 
     if st.session_state.results_images:
 
-        for name, data in st.session_state.results_images.items():
+        results = st.session_state.results_images
 
-            if data["count"] > 0:
+        total = len(results)
+        pending = sum(1 for d in results.values() if d["status"] == "Pending")
+        reviewed = sum(1 for d in results.values() if d["status"] == "Reviewed")
+        attention = sum(1 for d in results.values() if d["status"] == "Needs Attention")
 
-                with st.expander(
-                    f"{name} | {data['count']} detection(s)"
-                ):
+        col1, col2, col3 = st.columns(3)
 
-                    st.image(
-                        data["annotated"],
-                        use_container_width=True
-                    )
+        col1.metric("Total Images", total)
+        col2.metric("Reviewed", reviewed)
+        col3.metric("Needs Attention", attention)
 
-                    st.write("Review status:", data["status"])
+        filter_status = st.selectbox(
+            "Filter by Review Status",
+            ["All", "Pending", "Reviewed", "Needs Attention"]
+        )
 
-                    for i, confidence in enumerate(
-                        data["confidences"]
-                    ):
+        for name, data in results.items():
 
-                        st.write(
-                            f"Person {i+1}: {confidence:.2%}"
-                        )
+            if filter_status != "All" and data["status"] != filter_status:
+                continue
+
+            with st.expander(
+                f"{name} | {data['count']} detection(s)"
+            ):
+
+                st.image(
+                    data["annotated"],
+                    use_container_width=True
+                )
+
+                st.write("Detected People:", data["count"])
+
+                st.write("Detection Confidence:")
+
+                for i, confidence in enumerate(data["confidences"]):
+                    st.write(f"Person {i+1}: {confidence:.2%}")
+
+                new_status = st.selectbox(
+                    "Update Review Status",
+                    ["Pending", "Reviewed", "Needs Attention"],
+                    index=["Pending", "Reviewed", "Needs Attention"].index(data["status"]),
+                    key=f"review_{name}"
+                )
+
+                data["status"] = new_status
 
     else:
 
-        st.info("Process thermal images to see detection results.")
-
+        st.info("No detection records available. Process thermal images first.")
 
 # ---------------- MODEL PERFORMANCE PAGE ----------------
 
