@@ -471,6 +471,12 @@ if page == "Overview":
             use_container_width=True,
             hide_index=True
         )
+        st.download_button(
+             label="📥 Download Registered Users",
+             data=pd.DataFrame(user_data).to_csv(index=False).encode("utf-8"),
+             file_name="registered_users.csv",
+             mime="text/csv"
+        )
 
     else:
 
