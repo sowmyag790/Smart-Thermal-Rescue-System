@@ -565,6 +565,12 @@ elif page == "Admin Dashboard":
                     use_container_width=True,
                     hide_index=True
                 )
+                st.download_button(
+                    label="📥 Download Login Activity",
+                    data=pd.DataFrame(logs).to_csv(index=False).encode("utf-8"),
+                    file_name="login_activity.csv",
+                    mime="text/csv"
+               )
             else:
                 st.info("No login activity found.")
 
