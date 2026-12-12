@@ -894,10 +894,15 @@ elif page == "Thermal Heatmap":
                         )
 
                     with col2:
+                        heatmap_image = generate_heatmap(
+                        data["original"],
+                        data["boxes"]
+                        )
+
                         st.image(
-                            data.get("heatmap", data["annotated"]),
-                            caption="Detected Human Regions",
-                            use_container_width=True
+                           heatmap_image,
+                           caption="AI Detection Heatmap Overlay",
+                           use_container_width=True
                         )
 
             else:
