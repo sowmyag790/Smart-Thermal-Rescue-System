@@ -877,7 +877,11 @@ elif page == "Detection Review":
                 new_status = st.selectbox(
                     "Update Review Status",
                     ["Pending", "Reviewed", "Needs Attention"],
-                    index=["Pending", "Reviewed", "Needs Attention"].index(data["status"]),
+                    index=(
+                        ["Pending", "Reviewed", "Needs Attention"].index(data.get("status", "Pending"))
+                        if data.get("status", "Pending") in ["Pending", "Reviewed", "Needs Attention"]
+                        else 0
+                    ),
                     key=f"review_{name}"
                 )
 
