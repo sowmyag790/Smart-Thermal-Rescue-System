@@ -530,7 +530,57 @@ if page == "Overview":
             "Start by uploading thermal images."
         )
 
+elif page == "Settings":
 
+    st.title("⚙️ Settings")
+    st.caption("Customize your AI Thermal Rescue experience")
+
+    st.divider()
+
+    st.subheader("👤 Account Information")
+
+    user = st.session_state.auth_user
+
+    st.write("**Registered Email:**", user.email)
+
+    st.divider()
+
+    st.subheader("🎯 Detection Settings")
+
+    confidence_threshold = st.slider(
+        "Detection Confidence Threshold",
+        min_value=0.10,
+        max_value=0.90,
+        value=0.25,
+        step=0.05,
+        help="Higher values reduce low-confidence detections."
+    )
+
+    st.session_state["confidence_threshold"] = confidence_threshold
+
+    st.info(
+        f"Current detection confidence: {confidence_threshold:.2f}"
+    )
+
+    st.divider()
+
+    st.subheader("🤖 Model Information")
+
+    st.write("**Model:** Improved YOLOv8")
+    st.write("**Dataset:** POP Thermal Dataset")
+    st.write("**Input Image Size:** 640 × 640")
+    st.write("**Detection Class:** Person")
+
+    st.divider()
+
+    st.subheader("ℹ️ About Application")
+
+    st.write("**Application:** AI Thermal Rescue")
+    st.write("**Purpose:** AI-powered human detection using thermal images.")
+    st.write("**Version:** 1.0")
+    st.write("**Year:** 2026")
+
+    st.success("Settings loaded successfully.")
 # ---------------- BATCH DETECTION PAGE ----------------
 elif page == "Admin Dashboard":
 
