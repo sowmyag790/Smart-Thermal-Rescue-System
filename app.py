@@ -693,6 +693,10 @@ elif page == "Batch Detection":
         )
 
         if st.button("🚨 Start Batch Detection", type="primary"):
+            st.info(
+                  f"Detection Confidence Threshold: "
+                  f"{st.session_state.get('confidence_threshold', 0.25):.2f}"
+            )
 
             total_images = len(uploaded_files)
 
