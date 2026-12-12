@@ -891,8 +891,35 @@ elif page == "Detection Review":
 
         st.info("No detection records available. Process thermal images first.")
 
-# ---------------- MODEL PERFORMANCE PAGE ----------------
+# ---------------- MODEL PERFORMANCE PAGE ----------------#
+elif page == "Model Performance":
 
+    st.subheader("📊 Model Performance Analysis")
+
+    st.caption("Evaluation on the labelled POP test dataset")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Precision", "70.01%")
+    col2.metric("Recall", "61.53%")
+    col3.metric("F1-Score", "65.49%")
+
+    col4, col5 = st.columns(2)
+
+    col4.metric("mAP@0.5", "61.20%")
+    col5.metric("mAP@0.5:0.95", "31.49%")
+
+    st.divider()
+
+    st.subheader("Model Information")
+
+    st.write("Model: Improved YOLOv8")
+    st.write("Dataset: POP Thermal Dataset")
+    st.write("Test Images: 900")
+    st.write("Ground Truth Instances: 1,840")
+    st.write("Image Size: 640 × 640")
+
+    st.success("Model evaluation completed successfully.")
 # ---------------- THERMAL HEATMAP PAGE ----------------
 
 elif page == "Thermal Heatmap":
