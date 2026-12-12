@@ -6,6 +6,51 @@ import numpy as np
 from pathlib import Path
 import pandas as pd
 from datetime import datetime
+# ---------------- HEATMAP GENERATOR ----------------
+
+def generate_heatmap(image, boxes):
+
+    original = np.array(image).astype(np.float32)
+
+    height, width = original.shape[:2]
+
+    heat = np.zeros((height, width), dtype=np.float32)
+
+    y_grid, x_grid = np.mgrid[0:height, 0:width]
+
+    for box in boxes:
+
+        x1, y1, x2, y2 = map(int, box)
+
+        cx = (x1 + x2) / 2
+        cy = (y1 + y2) / 2
+
+        sigma_x = max((x2 - x1) / 3, 1)
+        sigma_y = max((y2 - y1) / 3, 1)
+
+        gaussian = np.exp(
+            -(
+                ((x_grid - cx) ** 2 / (2 * sigma_x ** 2))
+                +
+                ((y_grid - cy) ** 2 / (2 * sigma_y ** 2))
+            )
+        )
+
+        heat = np.maximum(heat, gaussian)
+
+    red = heat * 255
+    green = np.clip((heat - 0.35) / 0.65, 0, 1) * 200
+    blue = np.zeros_like(heat)
+
+    coloured = np.stack([red, green, blue], axis=-1)
+
+    alpha = (heat * 0.55)[..., None]
+
+    overlay = original * (1 - alpha) + coloured * alpha
+
+    return Image.fromarray(
+        np.clip(overlay, 0, 255).astype(np.uint8)
+    )
 
 # ---------------- PAGE CONFIG ----------------
 
