@@ -667,7 +667,7 @@ elif page == "Batch Detection":
 
                                 "annotated": result.plot()[:, :, ::-1],
 
-                                "heatmap": result.plot()[:, :, ::-1],
+                                "boxes": result.boxes.xyxy.cpu().numpy().tolist(),
 
                                 "confidences": confidences,
 
