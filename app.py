@@ -711,7 +711,7 @@ elif page == "Batch Detection":
 
                     results = model.predict(
                         source=np.array(image),
-                        conf=0.25,
+                        conf=st.session_state.get("confidence_threshold", 0.25),
                         imgsz=640,
                         verbose=False
                     )
