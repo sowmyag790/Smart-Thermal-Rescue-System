@@ -547,20 +547,26 @@ elif page == "Settings":
 
     st.subheader("🎯 Detection Settings")
 
-    confidence_threshold = st.slider(
-        "Detection Confidence Threshold",
-        min_value=0.10,
-        max_value=0.90,
-        value=0.25,
-        step=0.05,
-        help="Higher values reduce low-confidence detections."
-    )
+    if "confidence_threshold" not in st.session_state:
+    st.session_state["confidence_threshold"] = 0.25
 
-    st.session_state["confidence_threshold"] = confidence_threshold
+if "confidence_slider" not in st.session_state:
+    st.session_state["confidence_slider"] = st.session_state["confidence_threshold"]
 
-    st.info(
-        f"Current detection confidence: {confidence_threshold:.2f}"
-    )
+def save_confidence():
+    st.session_state["confidence_threshold"] = st.session_state["confidence_slider"]
+
+confidence_threshold = st.slider(
+    "Detection Confidence Threshold",
+    min_value=0.10,
+    max_value=0.90,
+    value=st.session_state["confidence_slider"],
+    step=0.05,
+    key="confidence_slider",
+    on_change=save_confidence
+)
+
+st.info(f"Current confidence: {confidence_threshold:.2f}")
 
     st.divider()
 
