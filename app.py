@@ -1096,6 +1096,110 @@ elif page == "Duplicate Detection":
     else:
 
         st.info("Please process images in Batch Detection first.")
+# ---------------- ERROR ANALYSIS PAGE ----------------
+
+elif page == "Error Analysis":
+
+    st.subheader("🚨 Detection Error Analysis")
+
+    st.write(
+        "Analyse detection results to identify images "
+        "that may require additional manual verification."
+    )
+
+    if st.session_state.results_images:
+
+        results = st.session_state.results_images
+
+        total_images = len(results)
+
+        missed = [
+            name for name, data in results.items()
+            if data.get("count", 0) == 0
+        ]
+
+        low_confidence = [
+            name for name, data in results.items()
+            if any(c < 0.40 for c in data.get("confidences", []))
+        ]
+
+        high_confidence = [
+            name for name, data in results.items()
+            if any(c >= 0.70 for c in data.get("confidences", []))
+        ]
+
+        processing_errors = [
+            row["Image"] for row in st.session_state.summary
+            if row.get("Status") == "Processing failed"
+        ]
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric("Total Images", total_images)
+        col2.metric("No Detections", len(missed))
+        col3.metric("Low Confidence", len(low_confidence))
+        col4.metric("Processing Errors", len(processing_errors))
+
+        st.divider()
+
+        st.subheader("📋 Error Categories")
+
+        if missed:
+            st.warning("Images with no person detections")
+
+            for name in missed:
+                st.write(f"• {name}")
+
+        if low_confidence:
+            st.warning("Images with low-confidence detections")
+
+            for name in low_confidence:
+                st.write(f"• {name}")
+
+        if processing_errors:
+            st.error("Images that failed during processing")
+
+            for name in processing_errors:
+                st.write(f"• {name}")
+
+        if not missed and not low_confidence and not processing_errors:
+            st.success("No potential detection issues found.")
+
+        st.divider()
+
+        st.subheader("📊 Detection Analysis")
+
+        detection_data = []
+
+        for name, data in results.items():
+
+            confidences = data.get("confidences", [])
+
+            avg_conf = (
+                sum(confidences) / len(confidences) * 100
+                if confidences else 0
+            )
+
+            detection_data.append({
+                "Image": name,
+                "Persons Detected": data.get("count", 0),
+                "Average Confidence (%)": round(avg_conf, 2),
+                "Status": (
+                    "No Detection" if data.get("count", 0) == 0
+                    else "Low Confidence" if any(c < 0.40 for c in confidences)
+                    else "Normal"
+                )
+            })
+
+        st.dataframe(
+            pd.DataFrame(detection_data),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+
+        st.info("Please process thermal images in Batch Detection first.")
 # ---------------- MODEL PERFORMANCE PAGE ----------------#
 elif page == "Model Performance":
 
