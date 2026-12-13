@@ -87,9 +87,17 @@ html, body, [class*="css"] {
     font-family: 'Inter', 'Segoe UI', sans-serif !important;
 }
 
+/* FULL-SCREEN RESCUE BACKGROUND */
 .stApp {
-    background: linear-gradient(135deg, #101713, #19231D, #0B110E) !important;
+    background:
+        linear-gradient(
+            rgba(10, 15, 12, 0.72),
+            rgba(10, 15, 12, 0.78)
+        ),
+        url("rescue_background.jpg") center center / cover fixed no-repeat !important;
+
     color: #E8E9DF !important;
+    background-color: #101713 !important;
 }
 
 .block-container {
