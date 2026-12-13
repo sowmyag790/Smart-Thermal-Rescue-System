@@ -178,20 +178,49 @@ small, [data-testid="stCaptionContainer"] {
     font-weight: 800;
 }
 
-/* MAIN BUTTONS - TRICOLOUR */
+/* =================================================
+   MAIN BUTTONS - INDIAN TRICOLOUR WITH VISIBLE TEXT
+   ================================================= */
+
 .stButton button,
 .stDownloadButton button,
 [data-testid="stFormSubmitButton"] button {
-    background: linear-gradient(105deg, #E58A27 0%, #F5F0E5 50%, #52764C 100%) !important;
-    color: #172016 !important;
-    text-shadow: 0 0 1px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(
+        105deg,
+        #E58A27 0%,
+        #F5F0E5 50%,
+        #52764C 100%
+    ) !important;
+
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
     border: 1px solid #B7A77E !important;
     border-radius: 8px !important;
+
     font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
     font-weight: 800 !important;
-    transition: 0.25s ease;
+
+    text-shadow: none !important;
+    opacity: 1 !important;
     box-shadow: none !important;
+
+    transition: all 0.25s ease !important;
 }
+
+/* FORCE ALL NESTED BUTTON TEXT TO BLACK */
+
+.stButton button *,
+.stDownloadButton button *,
+[data-testid="stFormSubmitButton"] button * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+}
+
+/* BUTTON HOVER */
 
 .stButton button:hover,
 .stDownloadButton button:hover,
@@ -201,6 +230,15 @@ small, [data-testid="stCaptionContainer"] {
     border-color: #D2C49F !important;
 }
 
+/* KEEP UPLOADER BUTTONS SEPARATE */
+
+[data-testid="stFileUploader"] button {
+    background: #344536 !important;
+    color: #F0EBDD !important;
+    -webkit-text-fill-color: #F0EBDD !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 7px !important;
+}
 /* INPUTS */
 .stTextInput input,
 .stTextArea textarea,
