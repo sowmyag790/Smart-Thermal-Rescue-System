@@ -72,7 +72,6 @@ if "supabase" not in st.session_state:
 
 supabase = st.session_state.supabase
 # ---------------- CUSTOM DESIGN ----------------
-```python
 # ---------------- CUSTOM DESIGN ----------------
 
 st.markdown("""
