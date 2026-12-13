@@ -254,6 +254,76 @@ footer {
     visibility: hidden;
 }
 
+/* ===== PROFESSIONAL TYPOGRAPHY ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* MAIN HEADINGS */
+h1, h2, h3 {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+}
+
+/* SIDEBAR NAVIGATION */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #111A14, #1C281E);
+}
+
+/* Navigation labels */
+[data-testid="stSidebar"] label {
+    color: #D5DCCF !important;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Selected navigation */
+[data-testid="stSidebar"] [role="radio"][aria-checked="true"] {
+    color: #F0B34D !important;
+    font-weight: 700 !important;
+}
+
+/* Selected radio indicator */
+[data-testid="stSidebar"] [role="radio"][aria-checked="true"] > div:first-child {
+    background-color: #D89432 !important;
+    border-color: #F0B34D !important;
+}
+
+/* Unselected radio indicator */
+[data-testid="stSidebar"] [role="radio"][aria-checked="false"] > div:first-child {
+    background-color: transparent !important;
+    border-color: #68775E !important;
+}
+
+/* Consistent accent color */
+:root {
+    accent-color: #D89432;
+}
+
+/* BUTTON FONT */
+.stButton button {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+/* SIDEBAR RADIO SPACING */
+[data-testid="stSidebar"] [data-testid="stRadio"] {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+/* SIDEBAR HOVER */
+[data-testid="stSidebar"] [role="radio"]:hover {
+    background-color: rgba(216, 148, 50, 0.10);
+    border-radius: 6px;
+}
+
+
 </style>
 """, unsafe_allow_html=True)
 
