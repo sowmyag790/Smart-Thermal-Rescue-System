@@ -145,14 +145,13 @@ p, label {
     font-weight: 800;
 }
 
-/* HERO SECTION */
 .hero {
-    background: linear-gradient(110deg, #26382B, #17251C);
+    background: #19231D !important;
     padding: 32px;
     border-radius: 10px;
-    border: 1px solid #526347;
-    border-left: 5px solid #E39A32;
+    border: 1px solid #465641 !important;
     margin-bottom: 25px;
+    box-shadow: none !important;
 }
 
 .hero h1 {
@@ -632,6 +631,43 @@ h1, h2, h3, h4 {
 
 p, label, span {
     font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* REMOVE BLUE STREAMLIT ALERT STYLING */
+
+[data-testid="stAlert"] {
+    background: #202C23 !important;
+    border: 1px solid #465641 !important;
+    border-left: 3px solid #687A5D !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stAlert"] > div {
+    background: transparent !important;
+    color: #D5DCCF !important;
+}
+
+[data-testid="stAlert"] p {
+    color: #D5DCCF !important;
+}
+
+[data-testid="stAlert"] svg {
+    color: #A9B89D !important;
+    fill: #A9B89D !important;
+}
+
+/* REMOVE BLUE HIGHLIGHTS */
+:root {
+    --primary-color: #829071;
+    --secondary-background-color: #202C23;
+    --background-color: #101713;
+}
+
+/* REMOVE ORANGE LEFT ACCENTS */
+.hero,
+.metric-card {
+    border-left-color: #596B50 !important;
 }
 
 /* End of CSS */
