@@ -792,7 +792,7 @@ elif page == "Batch Detection":
 
                                 "status": priority,
 
-                        ]       "image_hash": image_hash,
+                                "image_hash": image_hash,
 
                                 "duplicate_of": duplicate_of
                                 
