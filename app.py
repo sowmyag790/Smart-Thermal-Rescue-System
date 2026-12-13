@@ -74,15 +74,22 @@ if "supabase" not in st.session_state:
 supabase = st.session_state.supabase
 # ---------------- CUSTOM DESIGN ----------------
 # ---------------- GLOBAL CSS ----------------
-
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* GLOBAL BACKGROUND */
+/* =====================================================
+   AI THERMAL RESCUE - CLEAN, CONSISTENT RESCUE THEME
+   ===================================================== */
+
+/* GLOBAL */
+html, body, [class*="css"] {
+    font-family: 'Inter', 'Segoe UI', sans-serif !important;
+}
+
 .stApp {
-    background: linear-gradient(135deg, #101713, #19231D, #0B110E);
-    color: #E8E9DF;
+    background: linear-gradient(135deg, #101713, #19231D, #0B110E) !important;
+    color: #E8E9DF !important;
 }
 
 .block-container {
@@ -93,309 +100,29 @@ st.markdown("""
 
 /* SIDEBAR */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #111A14, #1C281E);
-    border-right: 1px solid #394735;
+    background: linear-gradient(180deg, #111A14, #1C281E) !important;
+    border-right: 1px solid #394735 !important;
 }
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2 {
-    color: #E6A23C;
+    color: #F0EBDD !important;
 }
 
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] label {
-    color: #C4CCBD;
-}
-
-/* HEADINGS */
-h1, h2, h3 {
-    color: #F0EBDD;
-    font-weight: 700;
-}
-
-p, label {
-    color: #C5CCBF;
-}
-
-/* METRIC CARDS */
-.metric-card {
-    background: linear-gradient(145deg, #263329, #18221B);
-    padding: 23px;
-    border-radius: 8px;
-    border: 1px solid #465641;
-    border-left: 4px solid #D89432;
-    margin-bottom: 16px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
-    transition: 0.25s ease;
-}
-
-.metric-card:hover {
-    border-left-color: #F5B94F;
-    transform: translateY(-3px);
-}
-
-.metric-title {
-    color: #B7C1AE;
-    font-size: 14px;
-}
-
-.metric-value {
-    color: #F0B34D;
-    font-size: 30px;
-    font-weight: 800;
-}
-
-.hero {
-    background: #19231D !important;
-    padding: 32px;
-    border-radius: 10px;
-    border: 1px solid #465641 !important;
-    margin-bottom: 25px;
-    box-shadow: none !important;
-}
-
-.hero h1 {
-    color: #FFFFFF;
-    font-size: 35px;
-}
-
-.hero p {
-    color: #D1D8C9;
-}
-
-/* BUTTONS */
-/* BUTTONS - INDIAN TRICOLOUR */
-
-.stButton button {
-    background: linear-gradient(
-        100deg,
-        #E58A27 0%,
-        #F2E9D8 50%,
-        #52764C 100%
-    ) !important;
-
-    color: #182018 !important;
-    border: 1px solid #B7A77E !important;
-    border-radius: 8px !important;
-    font-family: 'Inter', sans-serif !important;
-    font-weight: 700 !important;
-    transition: 0.25s ease;
-}
-
-.stButton button:hover {
-    filter: brightness(1.08);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-}
-
-/* INPUT FIELDS */
-.stTextInput input,
-.stNumberInput input,
-.stTextArea textarea {
-    background-color: #202C23;
-    color: #F1F1E8;
-    border: 1px solid #52604D;
-    border-radius: 6px;
-}
-
-
-/* ===== CLEAN FILE UPLOADER ===== */
-
-[data-testid="stFileUploader"] {
-    background: #19231D !important;
-    border: 1px solid #465641 !important;
-    border-radius: 10px !important;
-    padding: 16px !important;
-}
-
-/* Upload dropzone */
-[data-testid="stFileUploader"] section {
-    background: #202C23 !important;
-    border: 1px solid #596B50 !important;
-    border-radius: 8px !important;
-}
-
-/* Upload button */
-[data-testid="stFileUploader"] button {
-    background: #344536 !important;
-    color: #F0EBDD !important;
-    border: 1px solid #596B50 !important;
-    border-radius: 6px !important;
-}
-
-/* Upload button hover */
-[data-testid="stFileUploader"] button:hover {
-    background: #465A43 !important;
-    color: white !important;
-    border-color: #829071 !important;
-}
-
-/* Upload text */
-[data-testid="stFileUploader"] small,
-[data-testid="stFileUploader"] span {
-    color: #D5DCCF !important;
-}
-
-/* EXPANDERS */
-div[data-testid="stExpander"] {
-    background: #1D2921;
-    border: 1px solid #465641;
-    border-radius: 8px;
-}
-
-/* TABLES */
-[data-testid="stDataFrame"],
-[data-testid="stTable"] {
-    border: 1px solid #465641;
-    border-radius: 8px;
-}
-
-/* TABS */
-.stTabs [data-baseweb="tab"] {
-    color: #C5CCBF;
-}
-
-.stTabs [aria-selected="true"] {
-    color: #F0B34D !important;
-    border-bottom-color: #D89432 !important;
-}
-
-/* DIVIDERS */
-hr {
-    border-color: #465641;
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: #101713;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #59694D;
-    border-radius: 8px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #D89432;
-}
-
-/* ALERTS */
-div[data-testid="stAlert"] {
-    border-radius: 7px;
-}
-
-footer {
-    visibility: hidden;
-}
-
-/* ===== PROFESSIONAL TYPOGRAPHY ===== */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-html, body, [class*="css"] {
-    font-family: 'Inter', 'Segoe UI', sans-serif;
-}
-
-/* MAIN HEADINGS */
-h1, h2, h3 {
-    font-family: 'Inter', sans-serif;
-    letter-spacing: -0.5px;
-    font-weight: 700;
-}
-
-/* SIDEBAR NAVIGATION */
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #111A14, #1C281E);
-}
-
-/* Navigation labels */
-[data-testid="stSidebar"] label {
     color: #D5DCCF !important;
     font-weight: 500;
-    font-size: 14px;
 }
 
-/* Selected navigation */
-[data-testid="stSidebar"] [role="radio"][aria-checked="true"] {
-    color: #F0B34D !important;
-    font-weight: 700 !important;
-}
-
-/* Selected radio indicator */
-[data-testid="stSidebar"] [role="radio"][aria-checked="true"] > div:first-child {
-    background-color: #D89432 !important;
-    border-color: #F0B34D !important;
-}
-
-/* Unselected radio indicator */
-[data-testid="stSidebar"] [role="radio"][aria-checked="false"] > div:first-child {
-    background-color: transparent !important;
-    border-color: #68775E !important;
-}
-
-/* Consistent accent color */
-:root {
-    accent-color: #D89432;
-}
-
-/* BUTTON FONT */
-.stButton button {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-}
-
-/* SIDEBAR RADIO SPACING */
-[data-testid="stSidebar"] [data-testid="stRadio"] {
-    padding-top: 8px;
-    padding-bottom: 8px;
-}
-
-/* SIDEBAR HOVER */
-[data-testid="stSidebar"] [role="radio"]:hover {
-    background-color: rgba(216, 148, 50, 0.10);
-    border-radius: 6px;
-}
-/* Your existing CSS */
-
-/* RESCUE THEME BUTTONS */
-
-.stButton > button {
-    background: linear-gradient(90deg, #657A50, #D89432) !important;
-    color: #FFFFFF !important;
-    border: 1px solid #E5A343 !important;
-    border-radius: 8px !important;
-    font-weight: 700 !important;
-    transition: 0.3s ease !important;
-}
-
-.stButton > button:hover {
-    background: linear-gradient(90deg, #D89432, #657A50) !important;
-    color: #FFFFFF !important;
-    border: 1px solid #F1B34D !important;
-}
-
-/* ===== AI THERMAL RESCUE - COMPLETE UI STYLE ===== */
-
-/* FONT */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif !important;
-}
-
-/* TEXT */
+/* HEADINGS AND TEXT */
 h1, h2, h3, h4 {
-    color: #F3EBDD !important;
+    color: #F0EBDD !important;
     font-weight: 700 !important;
     letter-spacing: -0.4px;
 }
 
-p, label, span, li {
+p, label, li {
     color: #D5DCCF;
 }
 
@@ -403,97 +130,191 @@ small, [data-testid="stCaptionContainer"] {
     color: #B8C2B2 !important;
 }
 
-/* ALL INPUT FIELDS */
+/* HERO */
+.hero {
+    background: #19231D !important;
+    padding: 32px;
+    border-radius: 10px;
+    border: 1px solid #465641 !important;
+    border-left: 4px solid #596B50 !important;
+    margin-bottom: 25px;
+    box-shadow: none !important;
+}
+
+.hero h1 {
+    color: #FFFFFF !important;
+    font-size: 35px;
+}
+
+.hero p {
+    color: #D1D8C9 !important;
+}
+
+/* METRIC CARDS */
+.metric-card {
+    background: linear-gradient(145deg, #263329, #18221B) !important;
+    padding: 23px;
+    border-radius: 10px;
+    border: 1px solid #465641 !important;
+    border-left: 4px solid #596B50 !important;
+    margin-bottom: 16px;
+    box-shadow: none !important;
+    transition: 0.25s ease;
+}
+
+.metric-card:hover {
+    border-left-color: #829071 !important;
+    transform: translateY(-2px);
+}
+
+.metric-title {
+    color: #B7C1AE !important;
+    font-size: 14px;
+}
+
+.metric-value {
+    color: #F0B34D !important;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* MAIN BUTTONS - TRICOLOUR */
+.stButton button,
+.stDownloadButton button,
+[data-testid="stFormSubmitButton"] button {
+    background: linear-gradient(105deg, #E58A27 0%, #F5F0E5 50%, #52764C 100%) !important;
+    color: #182018 !important;
+    border: 1px solid #B7A77E !important;
+    border-radius: 8px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    transition: 0.25s ease;
+    box-shadow: none !important;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover,
+[data-testid="stFormSubmitButton"] button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    border-color: #D2C49F !important;
+}
+
+/* INPUTS */
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
 .stDateInput input,
 [data-baseweb="input"] input {
-    background-color: #202C23 !important;
+    background: #202C23 !important;
     color: #F5F1E8 !important;
     border: 1px solid #596B50 !important;
     border-radius: 7px !important;
+    box-shadow: none !important;
 }
 
 .stTextInput input:focus,
 .stTextArea textarea:focus,
 .stNumberInput input:focus,
+.stDateInput input:focus,
 [data-baseweb="input"] input:focus {
-    border: 1px solid #E6A23C !important;
-    box-shadow: 0 0 0 1px #E6A23C !important;
+    border: 1px solid #829071 !important;
+    box-shadow: 0 0 0 1px #829071 !important;
 }
 
 /* DROPDOWNS */
 [data-baseweb="select"] > div {
-    background-color: #202C23 !important;
+    background: #202C23 !important;
     border-color: #596B50 !important;
     color: #F5F1E8 !important;
+    border-radius: 7px !important;
 }
 
 [data-baseweb="popover"],
 [data-baseweb="menu"] {
-    background-color: #202C23 !important;
+    background: #202C23 !important;
 }
 
 [role="option"] {
     color: #F5F1E8 !important;
 }
 
-/* RADIO BUTTONS */
-[data-testid="stRadio"] label {
-    color: #D5DCCF !important;
-}
-
-[data-testid="stRadio"] [role="radio"] {
-    accent-color: #E6A23C !important;
-}
-
-[data-testid="stRadio"] [role="radio"][aria-checked="true"] {
-    color: #F0B34D !important;
-}
-
-/* CHECKBOXES */
+/* RADIO BUTTONS AND CHECKBOXES */
+[data-testid="stRadio"] label,
 [data-testid="stCheckbox"] label {
     color: #D5DCCF !important;
 }
 
-input[type="checkbox"],
-input[type="radio"] {
-    accent-color: #D89432 !important;
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #829071 !important;
 }
 
-/* SLIDERS */
-[data-testid="stSlider"] [role="slider"] {
-    background-color: #E6A23C !important;
+[data-testid="stSidebar"] [role="radio"][aria-checked="true"] {
+    color: #F0B34D !important;
+    font-weight: 700 !important;
 }
 
-/* ALL BUTTONS */
-.stButton button,
-.stDownloadButton button,
-[data-testid="stFormSubmitButton"] button {
-    background: linear-gradient(110deg, #A9651D, #D89432) !important;
-    color: #FFFFFF !important;
-    border: 1px solid #E6A23C !important;
+[data-testid="stSidebar"] [role="radio"][aria-checked="true"] > div:first-child {
+    background-color: #829071 !important;
+    border-color: #A9B89D !important;
+}
+
+[data-testid="stSidebar"] [role="radio"][aria-checked="false"] > div:first-child {
+    background-color: transparent !important;
+    border-color: #68775E !important;
+}
+
+[data-testid="stSidebar"] [role="radio"]:hover {
+    background-color: rgba(130, 144, 113, 0.10) !important;
+    border-radius: 6px;
+}
+
+/* FILE UPLOADER */
+[data-testid="stFileUploader"] {
+    background: #19231D !important;
+    border: 1px solid #465641 !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+}
+
+[data-testid="stFileUploader"] section {
+    background: #202C23 !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stFileUploader"] button {
+    background: #344536 !important;
+    color: #F0EBDD !important;
+    border: 1px solid #596B50 !important;
     border-radius: 7px !important;
-    font-family: 'Inter', sans-serif !important;
-    font-weight: 600 !important;
-    transition: 0.2s ease;
 }
 
-.stButton button:hover,
-.stDownloadButton button:hover {
-    background: #F0B34D !important;
-    color: #151A14 !important;
+[data-testid="stFileUploader"] button:hover {
+    background: #465A43 !important;
+    border-color: #829071 !important;
 }
 
-/* SIDEBAR NAVIGATION */
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #111A14, #1C281E) !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] span {
     color: #D5DCCF !important;
-    font-weight: 500 !important;
+}
+
+/* EXPANDERS AND GENERAL CONTAINERS */
+[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stExpander"] {
+    background: #19231D !important;
+    border: 1px solid #465641 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* TABLES */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid #465641 !important;
+    border-radius: 8px !important;
 }
 
 /* TABS */
@@ -504,145 +325,14 @@ input[type="radio"] {
 
 .stTabs [aria-selected="true"] {
     color: #F0B34D !important;
-    border-bottom-color: #D89432 !important;
+    border-bottom-color: #829071 !important;
 }
 
-/* ALERTS */
-[data-testid="stAlert"] {
-    background: #202C23 !important;
-    border: 1px solid #596B50 !important;
-    border-radius: 8px !important;
-}
-
-/* FILE UPLOADER */
-[data-testid="stFileUploader"] {
-    background: #1C2920 !important;
-    border: 1px dashed #D89432 !important;
-    border-radius: 8px !important;
-}
-
-/* TABLES */
-[data-testid="stDataFrame"],
-[data-testid="stTable"] {
-    border: 1px solid #465641 !important;
-    border-radius: 8px !important;
-}
-
-/* LINKS */
-a {
-    color: #F0B34D !important;
-}
-
-/* FOCUS */
-*:focus-visible {
-    outline-color: #E6A23C !important;
-}
-
-/* ===== UNIFIED RESCUE INTERFACE ===== */
-
-/* GENERAL BOXES AND CONTAINERS */
-[data-testid="stVerticalBlockBorderWrapper"],
-[data-testid="stExpander"],
-[data-testid="stFileUploader"],
-[data-testid="stAlert"],
-[data-testid="stDataFrame"],
-[data-testid="stTable"] {
-    background: #19231D !important;
-    border: 1px solid #465641 !important;
-    border-radius: 10px !important;
-    box-shadow: none !important;
-}
-
-/* INNER UPLOAD AREA */
-[data-testid="stFileUploader"] section {
-    background: #202C23 !important;
-    border: 1px solid #596B50 !important;
-    border-radius: 8px !important;
-}
-
-/* TEXT INPUT BOXES */
-.stTextInput input,
-.stTextArea textarea,
-.stNumberInput input,
-.stDateInput input,
-[data-baseweb="select"] > div {
-    background: #202C23 !important;
-    color: #E8E9DF !important;
-    border: 1px solid #596B50 !important;
-    border-radius: 7px !important;
-    box-shadow: none !important;
-}
-
-/* REMOVE BLUE FOCUS EFFECTS */
-.stTextInput input:focus,
-.stTextArea textarea:focus,
-.stNumberInput input:focus,
-.stDateInput input:focus {
-    border: 1px solid #829071 !important;
-    box-shadow: 0 0 0 1px #829071 !important;
-}
-
-/* ALL SMALL BUTTONS */
-[data-testid="stFileUploader"] button,
-.stDownloadButton button {
-    background: #344536 !important;
-    color: #E8E9DF !important;
-    border: 1px solid #596B50 !important;
-    border-radius: 7px !important;
-}
-
-/* MAIN BUTTONS */
-.stButton button {
-    background: #465A43 !important;
-    color: #F0EBDD !important;
-    border: 1px solid #687A5D !important;
-    border-radius: 7px !important;
-}
-
-/* BUTTON HOVER */
-.stButton button:hover,
-[data-testid="stFileUploader"] button:hover {
-    background: #596B50 !important;
-    color: white !important;
-    border-color: #829071 !important;
-}
-
-/* METRIC CARDS */
-.metric-card {
-    background: #202C23 !important;
-    border: 1px solid #465641 !important;
-    border-left: 3px solid #687A5D !important;
-    border-radius: 10px !important;
-    box-shadow: none !important;
-}
-
-/* TABS */
 .stTabs [data-baseweb="tab-highlight"] {
     background-color: #829071 !important;
 }
 
-/* RADIO AND CHECKBOX ACCENTS */
-input[type="radio"],
-input[type="checkbox"] {
-    accent-color: #829071 !important;
-}
-
-/* REMOVE BRIGHT BLUE LINKS */
-a {
-    color: #C2CFB9 !important;
-}
-
-/* CONSISTENT TEXT */
-h1, h2, h3, h4 {
-    color: #E8E9DF !important;
-}
-
-p, label, span {
-    font-family: 'Inter', 'Segoe UI', sans-serif;
-}
-
-/* REMOVE BLUE STREAMLIT ALERT STYLING */
-
+/* ALERTS */
 [data-testid="stAlert"] {
     background: #202C23 !important;
     border: 1px solid #465641 !important;
@@ -665,24 +355,52 @@ p, label, span {
     fill: #A9B89D !important;
 }
 
-/* REMOVE BLUE HIGHLIGHTS */
+/* LINKS AND FOCUS */
+a {
+    color: #C2CFB9 !important;
+}
+
+*:focus-visible {
+    outline-color: #829071 !important;
+}
+
 :root {
+    accent-color: #829071;
     --primary-color: #829071;
     --secondary-background-color: #202C23;
     --background-color: #101713;
 }
 
-/* REMOVE ORANGE LEFT ACCENTS */
-.hero,
-.metric-card {
-    border-left-color: #596B50 !important;
+/* DIVIDERS */
+hr {
+    border-color: #465641 !important;
 }
 
-/* End of CSS */
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
 
+::-webkit-scrollbar-track {
+    background: #101713;
+}
 
+::-webkit-scrollbar-thumb {
+    background: #59694D;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #829071;
+}
+
+/* HIDE STREAMLIT FOOTER */
+footer {
+    visibility: hidden;
+}
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ---------------- PUBLIC LANDING PAGE ----------------
