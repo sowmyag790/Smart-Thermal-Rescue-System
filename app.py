@@ -951,6 +951,92 @@ elif page == "Detection Review":
     else:
 
         st.info("No detection records available. Process thermal images first.")
+# ---------------- UNCERTAINTY ANALYSIS PAGE ----------------
+
+elif page == "Uncertainty Analysis":
+
+    st.subheader("⚠️ Uncertainty Analysis")
+
+    st.write(
+        "Analyse detection confidence scores and identify "
+        "predictions that require additional human review."
+    )
+
+    if st.session_state.results_images:
+
+        all_confidences = []
+
+        for name, data in st.session_state.results_images.items():
+
+            all_confidences.extend(data.get("confidences", []))
+
+        if all_confidences:
+
+            high = [c for c in all_confidences if c >= 0.70]
+            medium = [c for c in all_confidences if 0.40 <= c < 0.70]
+            low = [c for c in all_confidences if c < 0.40]
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric("High Confidence", len(high))
+            col2.metric("Medium Confidence", len(medium))
+            col3.metric("Low Confidence", len(low))
+
+            st.divider()
+
+            st.subheader("📊 Confidence Summary")
+
+            average = sum(all_confidences) / len(all_confidences)
+
+            st.metric("Average Detection Confidence", f"{average:.2%}")
+
+            st.progress(average)
+
+            st.divider()
+
+            st.subheader("🔍 Detection-wise Analysis")
+
+            for name, data in st.session_state.results_images.items():
+
+                confidences = data.get("confidences", [])
+
+                if confidences:
+
+                    with st.expander(name):
+
+                        for i, confidence in enumerate(confidences):
+
+                            if confidence >= 0.70:
+                                st.success(
+                                    f"Person {i+1}: {confidence:.2%} - High Confidence"
+                                )
+
+                            elif confidence >= 0.40:
+                                st.warning(
+                                    f"Person {i+1}: {confidence:.2%} - Medium Confidence"
+                                )
+
+                            else:
+                                st.error(
+                                    f"Person {i+1}: {confidence:.2%} - Low Confidence"
+                                )
+
+                        if any(c < 0.40 for c in confidences):
+                            st.warning(
+                                "Some detections have low confidence. "
+                                "Manual review is recommended."
+                            )
+
+        else:
+
+            st.info("No detection confidence scores available.")
+
+    else:
+
+        st.info(
+            "Please process thermal images in Batch Detection "
+            "to view uncertainty analysis."
+        )
 
 # ---------------- MODEL PERFORMANCE PAGE ----------------#
 elif page == "Model Performance":
