@@ -722,11 +722,20 @@ elif page == "Batch Detection":
 
                     image = Image.open(file).convert("RGB")
 
+                    image_hash = hashlib.sha256(
+                    image.tobytes() + str(image.size).encode()
+                          ).hexdigest()
+
+                    duplicate_of = image_hashes.get(image_hash)
+
+                    if duplicate_of is None:
+                            image_hashes[image_hash] = file.name
+
                     results = model.predict(
-                        source=np.array(image),
-                        conf=st.session_state.get("confidence_threshold", 0.25),
-                        imgsz=640,
-                        verbose=False
+                             source=np.array(image),
+                             conf=st.session_state.get("confidence_threshold", 0.25),
+                             imgsz=640,
+                             verbose=False
                     )
 
                     result = results[0]
@@ -781,7 +790,12 @@ elif page == "Batch Detection":
 
                                 "count": person_count,
 
-                                "status": priority
+                                "status": priority,
+
+                        ]       "image_hash": image_hash,
+
+                                "duplicate_of": duplicate_of
+                                
 
                       }
                 except Exception as e:
