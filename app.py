@@ -323,7 +323,27 @@ h1, h2, h3 {
     background-color: rgba(216, 148, 50, 0.10);
     border-radius: 6px;
 }
+/* Your existing CSS */
 
+/* RESCUE THEME BUTTONS */
+
+.stButton > button {
+    background: linear-gradient(90deg, #657A50, #D89432) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #E5A343 !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    transition: 0.3s ease !important;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(90deg, #D89432, #657A50) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #F1B34D !important;
+}
+
+/* End of CSS */
+</style>
 
 </style>
 """, unsafe_allow_html=True)
