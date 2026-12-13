@@ -10,6 +10,7 @@ import hashlib
 import io
 import base64
 import textwrap
+import streamlit.components.v1 as components
 # ---------------- HEATMAP GENERATOR ----------------
 
 def generate_heatmap(image, boxes):
@@ -72,7 +73,7 @@ if "supabase" not in st.session_state:
 
 supabase = st.session_state.supabase
 # ---------------- CUSTOM DESIGN ----------------
-# ---------------- CUSTOM DESIGN ----------------
+# ---------------- GLOBAL CSS ----------------
 
 st.markdown("""
 <style>
@@ -257,9 +258,6 @@ footer {
 """, unsafe_allow_html=True)
 
 
-# ---------------- LOAD MODEL ----------------
-
-
 # ---------------- PUBLIC LANDING PAGE ----------------
 
 if "show_app" not in st.session_state:
@@ -273,80 +271,87 @@ if not st.session_state.show_app:
     with open(image_path, "rb") as image_file:
         hero_image = base64.b64encode(image_file.read()).decode("utf-8")
 
-    # Hero section
-    st.markdown(textwrap.dedent(f"""
-    <div style="
-        background-image:
-            linear-gradient(90deg,
-                rgba(5,12,9,0.95) 0%,
-                rgba(5,12,9,0.75) 48%,
-                rgba(5,12,9,0.15) 100%),
-            url('data:image/png;base64,{hero_image}');
-
-        background-size: cover;
-        background-position: center;
-        min-height: 520px;
-        padding: 55px 45px;
-        border-radius: 10px;
-        border: 1px solid #66502D;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    ">
-
+    # Hero section - HTML rendered separately
+    components.html(
+        f"""
         <div style="
-            color: #E5A343;
-            letter-spacing: 3px;
-            font-size: 13px;
-            font-weight: bold;
+            background-image:
+                linear-gradient(90deg,
+                    rgba(5,12,9,0.95) 0%,
+                    rgba(5,12,9,0.75) 48%,
+                    rgba(5,12,9,0.15) 100%),
+                url('data:image/png;base64,{hero_image}');
+
+            background-size: cover;
+            background-position: center;
+            min-height: 460px;
+            padding: 55px 45px;
+            border-radius: 10px;
+            border: 1px solid #66502D;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
         ">
-            SEARCH & RESCUE OPERATIONS SYSTEM
+
+            <div style="
+                color: #E5A343;
+                letter-spacing: 3px;
+                font-size: 13px;
+                font-weight: bold;
+            ">
+                SEARCH & RESCUE OPERATIONS SYSTEM
+            </div>
+
+            <h1 style="
+                font-size: 54px;
+                color: white;
+                margin-top: 25px;
+                line-height: 1.1;
+            ">
+                AI THERMAL<br>
+                <span style="color:#E99A27;">RESCUE</span>
+            </h1>
+
+            <h3 style="
+                color: #E7E9E3;
+                font-size: 20px;
+            ">
+                DETECT • ANALYZE • SUPPORT RESCUE
+            </h3>
+
+            <p style="
+                max-width: 560px;
+                color: #E0E4DC;
+                font-size: 16px;
+                line-height: 1.8;
+            ">
+                An AI-powered thermal imaging platform designed
+                to assist search-and-rescue operations by identifying
+                people in challenging and partially occluded environments.
+            </p>
+
+            <div style="
+                color: #F1B34D;
+                font-size: 13px;
+                letter-spacing: 2px;
+                margin-top: 25px;
+            ">
+                THERMAL INTELLIGENCE |
+                HUMAN DETECTION |
+                RESCUE SUPPORT
+            </div>
+
         </div>
-
-        <h1 style="
-            font-size: 54px;
-            color: white;
-            margin-top: 25px;
-            line-height: 1.1;
-        ">
-            AI THERMAL<br>
-            <span style="color:#E99A27;">RESCUE</span>
-        </h1>
-
-        <h3 style="
-            color: #E7E9E3;
-            font-size: 20px;
-        ">
-            DETECT • ANALYZE • SUPPORT RESCUE
-        </h3>
-
-        <p style="
-            max-width: 560px;
-            color: #E0E4DC;
-            font-size: 16px;
-            line-height: 1.8;
-        ">
-            An AI-powered thermal imaging platform designed
-            to assist search-and-rescue operations by identifying
-            people in challenging and partially occluded environments.
-        </p>
-
-        <div style="
-            color: #F1B34D;
-            font-size: 13px;
-            letter-spacing: 2px;
-            margin-top: 25px;
-        ">
-            THERMAL INTELLIGENCE |
-            HUMAN DETECTION |
-            RESCUE SUPPORT
-        </div>
-
-    </div>
-    """), unsafe_allow_html=True)
+        """,
+        height=500,
+        scrolling=False
+    )
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+    # Enter application button
     col1, col2, col3 = st.columns([1, 2, 1])
 
     with col2:
@@ -358,7 +363,7 @@ if not st.session_state.show_app:
             st.rerun()
 
     # Operational capabilities
-    st.markdown(textwrap.dedent("""
+    st.markdown("""
     <div style="
         text-align:center;
         padding:25px;
@@ -376,9 +381,13 @@ if not st.session_state.show_app:
             MISSION REPORTS
         </p>
     </div>
-    """), unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
 
     st.stop()
+
+
+# ---------------- LOAD MODEL ----------------
+
 
 # ---------------- USER AUTHENTICATION ----------------
 
