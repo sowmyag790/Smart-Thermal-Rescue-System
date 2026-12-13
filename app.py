@@ -531,8 +531,111 @@ a {
     outline-color: #E6A23C !important;
 }
 
+/* ===== UNIFIED RESCUE INTERFACE ===== */
+
+/* GENERAL BOXES AND CONTAINERS */
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stExpander"],
+[data-testid="stFileUploader"],
+[data-testid="stAlert"],
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: #19231D !important;
+    border: 1px solid #465641 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* INNER UPLOAD AREA */
+[data-testid="stFileUploader"] section {
+    background: #202C23 !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 8px !important;
+}
+
+/* TEXT INPUT BOXES */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stDateInput input,
+[data-baseweb="select"] > div {
+    background: #202C23 !important;
+    color: #E8E9DF !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+}
+
+/* REMOVE BLUE FOCUS EFFECTS */
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stNumberInput input:focus,
+.stDateInput input:focus {
+    border: 1px solid #829071 !important;
+    box-shadow: 0 0 0 1px #829071 !important;
+}
+
+/* ALL SMALL BUTTONS */
+[data-testid="stFileUploader"] button,
+.stDownloadButton button {
+    background: #344536 !important;
+    color: #E8E9DF !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 7px !important;
+}
+
+/* MAIN BUTTONS */
+.stButton button {
+    background: #465A43 !important;
+    color: #F0EBDD !important;
+    border: 1px solid #687A5D !important;
+    border-radius: 7px !important;
+}
+
+/* BUTTON HOVER */
+.stButton button:hover,
+[data-testid="stFileUploader"] button:hover {
+    background: #596B50 !important;
+    color: white !important;
+    border-color: #829071 !important;
+}
+
+/* METRIC CARDS */
+.metric-card {
+    background: #202C23 !important;
+    border: 1px solid #465641 !important;
+    border-left: 3px solid #687A5D !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* TABS */
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: #829071 !important;
+}
+
+/* RADIO AND CHECKBOX ACCENTS */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #829071 !important;
+}
+
+/* REMOVE BRIGHT BLUE LINKS */
+a {
+    color: #C2CFB9 !important;
+}
+
+/* CONSISTENT TEXT */
+h1, h2, h3, h4 {
+    color: #E8E9DF !important;
+}
+
+p, label, span {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
 /* End of CSS */
-</style>
+
 
 </style>
 """, unsafe_allow_html=True)
