@@ -363,25 +363,38 @@ if not st.session_state.show_app:
             st.rerun()
 
     # Operational capabilities
-    st.markdown("""
-    <div style="
-        text-align:center;
-        padding:25px;
-        border-top:1px solid #465641;
-        margin-top:25px;
-    ">
-        <h3 style="color:#E5A343;">
-            OPERATIONAL CAPABILITIES
-        </h3>
+        Operational capabilities
+    components.html(
+        """
+        <div style="
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #465641;
+            margin-top: 15px;
+            font-family: Arial, sans-serif;
+        ">
+            <h3 style="
+                color: #E5A343;
+                font-size: 22px;
+            ">
+                OPERATIONAL CAPABILITIES
+            </h3>
 
-        <p style="color:#C5CCBF;">
-            HUMAN DETECTION &nbsp; | &nbsp;
-            BATCH ANALYSIS &nbsp; | &nbsp;
-            THERMAL VISUALIZATION &nbsp; | &nbsp;
-            MISSION REPORTS
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+            <p style="
+                color: #C5CCBF;
+                font-size: 15px;
+                line-height: 2;
+            ">
+                HUMAN DETECTION &nbsp; | &nbsp;
+                BATCH ANALYSIS &nbsp; | &nbsp;
+                THERMAL VISUALIZATION &nbsp; | &nbsp;
+                MISSION REPORTS
+            </p>
+        </div>
+        """,
+        height=150,
+        scrolling=False
+    )
 
     st.stop()
 
