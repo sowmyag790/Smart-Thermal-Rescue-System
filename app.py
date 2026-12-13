@@ -379,7 +379,7 @@ if not st.session_state.show_app:
     """), unsafe_allow_html=True)
 
     st.stop()
-```
+
 # ---------------- USER AUTHENTICATION ----------------
 
 if "authenticated" not in st.session_state:
