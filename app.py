@@ -91,8 +91,8 @@ html, body, [class*="css"] {
 .stApp {
     background:
         linear-gradient(
-            rgba(10, 15, 12, 0.72),
-            rgba(10, 15, 12, 0.78)
+            rgba(10, 15, 12, 0.40),
+            rgba(10, 15, 12, 0.48)
         ),
         url("https://raw.githubusercontent.com/sowmyag790/Smart-Thermal-Rescue-System/main/rescue_background.jpeg") center center / cover fixed no-repeat !important;
 
