@@ -1053,7 +1053,48 @@ elif page == "Uncertainty Analysis":
             "Please process thermal images in Batch Detection "
             "to view uncertainty analysis."
         )
+elif page == "Duplicate Detection":
 
+    st.subheader("🔍 Duplicate Image Detection")
+
+    if st.session_state.results_images:
+
+        results = st.session_state.results_images
+
+        total_images = len(results)
+
+        duplicates = {
+            name: data["duplicate_of"]
+            for name, data in results.items()
+            if data.get("duplicate_of")
+        }
+
+        unique_images = total_images - len(duplicates)
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Total Images", total_images)
+        col2.metric("Unique Images", unique_images)
+        col3.metric("Duplicates Found", len(duplicates))
+
+        st.divider()
+
+        if duplicates:
+
+            st.warning("Duplicate images detected!")
+
+            for name, original in duplicates.items():
+
+                st.write(f"**Duplicate:** {name}")
+                st.write(f"**Original Image:** {original}")
+
+        else:
+
+            st.success("No duplicate images found!")
+
+    else:
+
+        st.info("Please process images in Batch Detection first.")
 # ---------------- MODEL PERFORMANCE PAGE ----------------#
 elif page == "Model Performance":
 
