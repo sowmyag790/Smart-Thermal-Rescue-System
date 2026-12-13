@@ -362,8 +362,7 @@ if not st.session_state.show_app:
             st.session_state.show_app = True
             st.rerun()
 
-    # Operational capabilities
-        Operational capabilities
+   # Operational capabilities
     components.html(
         """
         <div style="
