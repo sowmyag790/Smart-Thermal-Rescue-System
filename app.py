@@ -715,6 +715,7 @@ elif page == "Batch Detection":
 
             summary = []
             results_images = {}
+            image_hashes = {}
 
             for index, file in enumerate(uploaded_files):
 
