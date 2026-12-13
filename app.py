@@ -74,93 +74,180 @@ supabase = st.session_state.supabase
 st.markdown("""
 <style>
 
+/* GLOBAL BACKGROUND */
 .stApp {
-    background: linear-gradient(135deg, #071426, #0D2038);
-    color: #F1F5F9;
+    background: linear-gradient(135deg, #101713, #19231D, #0B110E);
+    color: #E8E9DF;
 }
 
+.block-container {
+    max-width: 1450px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* SIDEBAR */
 [data-testid="stSidebar"] {
-    background: #09182B;
-    border-right: 1px solid #183653;
+    background: linear-gradient(180deg, #111A14, #1C281E);
+    border-right: 1px solid #394735;
 }
 
-[data-testid="stSidebar"] h1 {
-    color: #00D4FF;
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2 {
+    color: #E6A23C;
 }
 
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #C4CCBD;
+}
+
+/* HEADINGS */
 h1, h2, h3 {
-    color: #EAF6FF;
+    color: #F0EBDD;
+    font-weight: 700;
 }
 
 p, label {
-    color: #B9C9DA;
+    color: #C5CCBF;
 }
 
+/* METRIC CARDS */
 .metric-card {
-    background: linear-gradient(145deg, #132B46, #0C2038);
-    padding: 22px;
-    border-radius: 14px;
-    border: 1px solid #214563;
-    margin-bottom: 15px;
+    background: linear-gradient(145deg, #263329, #18221B);
+    padding: 23px;
+    border-radius: 8px;
+    border: 1px solid #465641;
+    border-left: 4px solid #D89432;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: 0.25s ease;
+}
+
+.metric-card:hover {
+    border-left-color: #F5B94F;
+    transform: translateY(-3px);
 }
 
 .metric-title {
-    color: #9BB4CA;
+    color: #B7C1AE;
     font-size: 14px;
 }
 
 .metric-value {
-    color: #00D4FF;
+    color: #F0B34D;
     font-size: 30px;
-    font-weight: bold;
+    font-weight: 800;
 }
 
+/* HERO SECTION */
 .hero {
-    background: linear-gradient(110deg, #123B61, #075985);
-    padding: 30px;
-    border-radius: 18px;
+    background: linear-gradient(110deg, #26382B, #17251C);
+    padding: 32px;
+    border-radius: 10px;
+    border: 1px solid #526347;
+    border-left: 5px solid #E39A32;
     margin-bottom: 25px;
 }
 
 .hero h1 {
-    color: white;
-    font-size: 34px;
+    color: #FFFFFF;
+    font-size: 35px;
 }
 
 .hero p {
-    color: #D5F3FF;
-    font-size: 16px;
+    color: #D1D8C9;
 }
 
+/* BUTTONS */
 .stButton button {
-    background: #0077B6;
-    color: white;
-    border: none;
-    border-radius: 9px;
+    background: linear-gradient(100deg, #A9651D, #D18B2D);
+    color: #FFFFFF;
+    border: 1px solid #E5A64B;
+    border-radius: 6px;
     padding: 10px 22px;
-    font-weight: bold;
+    font-weight: 700;
+    transition: 0.2s ease;
 }
 
 .stButton button:hover {
-    background: #00A8E8;
-    color: white;
+    background: #E6A23C;
+    color: #111710;
+    border-color: #F4C36B;
 }
 
+/* INPUT FIELDS */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background-color: #202C23;
+    color: #F1F1E8;
+    border: 1px solid #52604D;
+    border-radius: 6px;
+}
+
+/* FILE UPLOADER */
 section[data-testid="stFileUploader"] {
-    background: #102943;
+    background: #1C2920;
     padding: 18px;
-    border-radius: 12px;
-    border: 1px dashed #00BFEA;
+    border-radius: 8px;
+    border: 1px dashed #B98435;
 }
 
+/* EXPANDERS */
 div[data-testid="stExpander"] {
-    background: #10243B;
-    border: 1px solid #244966;
-    border-radius: 10px;
+    background: #1D2921;
+    border: 1px solid #465641;
+    border-radius: 8px;
 }
 
+/* TABLES */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid #465641;
+    border-radius: 8px;
+}
+
+/* TABS */
+.stTabs [data-baseweb="tab"] {
+    color: #C5CCBF;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #F0B34D !important;
+    border-bottom-color: #D89432 !important;
+}
+
+/* DIVIDERS */
 hr {
-    border-color: #24435E;
+    border-color: #465641;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #101713;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #59694D;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D89432;
+}
+
+/* ALERTS */
+div[data-testid="stAlert"] {
+    border-radius: 7px;
+}
+
+footer {
+    visibility: hidden;
 }
 
 </style>
