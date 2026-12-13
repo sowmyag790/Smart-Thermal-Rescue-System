@@ -341,7 +341,92 @@ h1, h2, h3 {
     color: #FFFFFF !important;
     border: 1px solid #F1B34D !important;
 }
+/* ===== COMPLETE MILITARY RESCUE THEME ===== */
 
+/* Main application */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: #101A13 !important;
+    color: #F1F1E8 !important;
+}
+
+/* Main content area */
+[data-testid="stMain"] {
+    background: #101A13 !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: #17251B !important;
+    border-right: 1px solid #657A50 !important;
+}
+
+/* Navigation selection */
+[data-testid="stSidebar"] [role="radio"][aria-checked="true"] {
+    background: rgba(216, 148, 50, 0.15) !important;
+    color: #E5A343 !important;
+}
+
+/* Radio selection indicator */
+[data-testid="stSidebar"] [role="radio"] svg {
+    color: #D89432 !important;
+    fill: #D89432 !important;
+}
+
+/* Upload boxes */
+[data-testid="stFileUploader"] {
+    background: #1C2B20 !important;
+    border: 1px dashed #D89432 !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stFileUploader"] section {
+    background: #1C2B20 !important;
+}
+
+[data-testid="stFileUploader"] button {
+    background: #657A50 !important;
+    color: white !important;
+    border: 1px solid #D89432 !important;
+}
+
+/* Cards and containers */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #1C2B20 !important;
+    border-color: #465641 !important;
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: #1C2B20 !important;
+    color: #FFFFFF !important;
+    border-color: #657A50 !important;
+}
+
+/* Tabs */
+.stTabs [aria-selected="true"] {
+    color: #E5A343 !important;
+    border-bottom-color: #E5A343 !important;
+}
+
+/* Buttons */
+.stButton > button {
+    background: #657A50 !important;
+    color: white !important;
+    border: 1px solid #E5A343 !important;
+}
+
+.stButton > button:hover {
+    background: #D89432 !important;
+    color: #101713 !important;
+}
+
+/* Remove blue focus outlines */
+*:focus-visible {
+    outline-color: #D89432 !important;
+}
 /* End of CSS */
 </style>
 
