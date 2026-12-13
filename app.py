@@ -183,11 +183,12 @@ small, [data-testid="stCaptionContainer"] {
 .stDownloadButton button,
 [data-testid="stFormSubmitButton"] button {
     background: linear-gradient(105deg, #E58A27 0%, #F5F0E5 50%, #52764C 100%) !important;
-    color: #182018 !important;
+    color: #172016 !important;
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.25);
     border: 1px solid #B7A77E !important;
     border-radius: 8px !important;
     font-family: 'Inter', sans-serif !important;
-    font-weight: 700 !important;
+    font-weight: 800 !important;
     transition: 0.25s ease;
     box-shadow: none !important;
 }
