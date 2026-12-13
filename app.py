@@ -6,6 +6,8 @@ import numpy as np
 from pathlib import Path
 import pandas as pd
 from datetime import datetime
+import hashlib
+import io
 # ---------------- HEATMAP GENERATOR ----------------
 
 def generate_heatmap(image, boxes):
