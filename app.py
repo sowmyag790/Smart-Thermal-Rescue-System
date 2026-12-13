@@ -164,20 +164,28 @@ p, label {
 }
 
 /* BUTTONS */
+/* BUTTONS - INDIAN TRICOLOUR */
+
 .stButton button {
-    background: linear-gradient(100deg, #A9651D, #D18B2D);
-    color: #FFFFFF;
-    border: 1px solid #E5A64B;
-    border-radius: 6px;
-    padding: 10px 22px;
-    font-weight: 700;
-    transition: 0.2s ease;
+    background: linear-gradient(
+        100deg,
+        #E58A27 0%,
+        #F2E9D8 50%,
+        #52764C 100%
+    ) !important;
+
+    color: #182018 !important;
+    border: 1px solid #B7A77E !important;
+    border-radius: 8px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    transition: 0.25s ease;
 }
 
 .stButton button:hover {
-    background: #E6A23C;
-    color: #111710;
-    border-color: #F4C36B;
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 }
 
 /* INPUT FIELDS */
