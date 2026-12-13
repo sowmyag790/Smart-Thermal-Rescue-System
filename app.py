@@ -191,12 +191,42 @@ p, label {
     border-radius: 6px;
 }
 
-/* FILE UPLOADER */
-section[data-testid="stFileUploader"] {
-    background: #1C2920;
-    padding: 18px;
-    border-radius: 8px;
-    border: 1px dashed #B98435;
+
+/* ===== CLEAN FILE UPLOADER ===== */
+
+[data-testid="stFileUploader"] {
+    background: #19231D !important;
+    border: 1px solid #465641 !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+}
+
+/* Upload dropzone */
+[data-testid="stFileUploader"] section {
+    background: #202C23 !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 8px !important;
+}
+
+/* Upload button */
+[data-testid="stFileUploader"] button {
+    background: #344536 !important;
+    color: #F0EBDD !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 6px !important;
+}
+
+/* Upload button hover */
+[data-testid="stFileUploader"] button:hover {
+    background: #465A43 !important;
+    color: white !important;
+    border-color: #829071 !important;
+}
+
+/* Upload text */
+[data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] span {
+    color: #D5DCCF !important;
 }
 
 /* EXPANDERS */
