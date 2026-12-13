@@ -9,6 +9,7 @@ from datetime import datetime
 import hashlib
 import io
 import base64
+import textwrap
 # ---------------- HEATMAP GENERATOR ----------------
 
 def generate_heatmap(image, boxes):
@@ -70,6 +71,8 @@ if "supabase" not in st.session_state:
     )
 
 supabase = st.session_state.supabase
+# ---------------- CUSTOM DESIGN ----------------
+```python
 # ---------------- CUSTOM DESIGN ----------------
 
 st.markdown("""
@@ -256,7 +259,9 @@ footer {
 
 
 # ---------------- LOAD MODEL ----------------
-# PUBLIC LANDING PAGE
+
+
+# ---------------- PUBLIC LANDING PAGE ----------------
 
 if "show_app" not in st.session_state:
     st.session_state.show_app = False
@@ -267,10 +272,10 @@ if not st.session_state.show_app:
     image_path = Path(__file__).parent / "rescue_hero.png"
 
     with open(image_path, "rb") as image_file:
-        hero_image = base64.b64encode(image_file.read()).decode()
+        hero_image = base64.b64encode(image_file.read()).decode("utf-8")
 
     # Hero section
-    st.markdown(f"""
+    st.markdown(textwrap.dedent(f"""
     <div style="
         background-image:
             linear-gradient(90deg,
@@ -339,7 +344,7 @@ if not st.session_state.show_app:
         </div>
 
     </div>
-    """, unsafe_allow_html=True)
+    """), unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -353,7 +358,8 @@ if not st.session_state.show_app:
             st.session_state.show_app = True
             st.rerun()
 
-    st.markdown("""
+    # Operational capabilities
+    st.markdown(textwrap.dedent("""
     <div style="
         text-align:center;
         padding:25px;
@@ -371,9 +377,10 @@ if not st.session_state.show_app:
             MISSION REPORTS
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """), unsafe_allow_html=True)
 
     st.stop()
+```
 # ---------------- USER AUTHENTICATION ----------------
 
 if "authenticated" not in st.session_state:
