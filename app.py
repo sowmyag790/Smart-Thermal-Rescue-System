@@ -8,6 +8,7 @@ import pandas as pd
 from datetime import datetime
 import hashlib
 import io
+import base64
 # ---------------- HEATMAP GENERATOR ----------------
 
 def generate_heatmap(image, boxes):
@@ -256,69 +257,84 @@ footer {
 
 # ---------------- LOAD MODEL ----------------
 # PUBLIC LANDING PAGE
-# PUBLIC LANDING PAGE
+
 if "show_app" not in st.session_state:
     st.session_state.show_app = False
 
 if not st.session_state.show_app:
 
-    st.markdown("""
+    # Load rescue background image
+    image_path = Path(__file__).parent / "rescue_hero.png"
+
+    with open(image_path, "rb") as image_file:
+        hero_image = base64.b64encode(image_file.read()).decode()
+
+    # Hero section
+    st.markdown(f"""
     <div style="
-        background: linear-gradient(110deg, #101B14, #26382B, #111A14);
-        padding: 65px 45px;
-        border: 1px solid #536448;
-        border-left: 6px solid #D89432;
-        border-radius: 12px;
-        text-align: left;
-        margin-top: 20px;
+        background-image:
+            linear-gradient(90deg,
+                rgba(5,12,9,0.95) 0%,
+                rgba(5,12,9,0.75) 48%,
+                rgba(5,12,9,0.15) 100%),
+            url('data:image/png;base64,{hero_image}');
+
+        background-size: cover;
+        background-position: center;
+        min-height: 520px;
+        padding: 55px 45px;
+        border-radius: 10px;
+        border: 1px solid #66502D;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     ">
 
         <div style="
             color: #E5A343;
-            font-size: 14px;
-            letter-spacing: 4px;
+            letter-spacing: 3px;
+            font-size: 13px;
             font-weight: bold;
         ">
             SEARCH & RESCUE OPERATIONS SYSTEM
         </div>
 
         <h1 style="
-            color: #FFFFFF;
-            font-size: 52px;
-            margin-top: 18px;
-            margin-bottom: 8px;
+            font-size: 54px;
+            color: white;
+            margin-top: 25px;
+            line-height: 1.1;
         ">
-            AI THERMAL RESCUE
+            AI THERMAL<br>
+            <span style="color:#E99A27;">RESCUE</span>
         </h1>
 
         <h3 style="
-            color: #E5A343;
-            font-size: 23px;
-            font-weight: 500;
+            color: #E7E9E3;
+            font-size: 20px;
         ">
             DETECT • ANALYZE • SUPPORT RESCUE
         </h3>
 
         <p style="
-            color: #D0D8CC;
-            font-size: 17px;
-            max-width: 720px;
+            max-width: 560px;
+            color: #E0E4DC;
+            font-size: 16px;
             line-height: 1.8;
-            margin-top: 22px;
         ">
-            An AI-powered thermal imaging platform designed to assist
-            search-and-rescue operations by identifying people in
-            challenging and partially occluded environments.
+            An AI-powered thermal imaging platform designed
+            to assist search-and-rescue operations by identifying
+            people in challenging and partially occluded environments.
         </p>
 
         <div style="
-            margin-top: 35px;
-            color: #B9C5B2;
+            color: #F1B34D;
             font-size: 13px;
             letter-spacing: 2px;
+            margin-top: 25px;
         ">
-            THERMAL INTELLIGENCE &nbsp; | &nbsp;
-            HUMAN DETECTION &nbsp; | &nbsp;
+            THERMAL INTELLIGENCE |
+            HUMAN DETECTION |
             RESCUE SUPPORT
         </div>
 
@@ -330,26 +346,29 @@ if not st.session_state.show_app:
     col1, col2, col3 = st.columns([1, 2, 1])
 
     with col2:
-        if st.button("ENTER RESCUE OPERATIONS  →", use_container_width=True):
+        if st.button(
+            "🚁 ENTER RESCUE OPERATIONS",
+            use_container_width=True
+        ):
             st.session_state.show_app = True
             st.rerun()
 
     st.markdown("""
     <div style="
-        text-align: center;
-        padding: 30px 10px;
-        border-top: 1px solid #465641;
-        margin-top: 35px;
+        text-align:center;
+        padding:25px;
+        border-top:1px solid #465641;
+        margin-top:25px;
     ">
-        <h3 style="color: #E5A343;">OPERATIONAL CAPABILITIES</h3>
-        <p style="color: #C5CCBF;">
-            HUMAN DETECTION &nbsp; • &nbsp;
-            BATCH ANALYSIS &nbsp; • &nbsp;
-            THERMAL VISUALIZATION &nbsp; • &nbsp;
+        <h3 style="color:#E5A343;">
+            OPERATIONAL CAPABILITIES
+        </h3>
+
+        <p style="color:#C5CCBF;">
+            HUMAN DETECTION &nbsp; | &nbsp;
+            BATCH ANALYSIS &nbsp; | &nbsp;
+            THERMAL VISUALIZATION &nbsp; | &nbsp;
             MISSION REPORTS
-        </p>
-        <p style="color: #788675; font-size: 12px;">
-            AI THERMAL RESCUE | SEARCH & RESCUE SUPPORT PLATFORM
         </p>
     </div>
     """, unsafe_allow_html=True)
