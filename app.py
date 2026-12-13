@@ -722,8 +722,8 @@ if "processed" not in st.session_state:
 
 with st.sidebar:
 
-    st.markdown("# 🚨 AI THERMAL")
-    st.caption("RESCUE INTELLIGENCE SYSTEM")
+    st.markdown("# 🚨 AI THERMAL RESCUE")
+    st.caption("AN INTELLIGENCE SYSTEM")
 
     st.divider()
 
