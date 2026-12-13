@@ -488,6 +488,18 @@ div[data-testid="stExpander"],
 p, label, span {
     text-shadow: none !important;
 }
+/* REMOVE DEFAULT BLUE STREAMLIT HEADER */
+[data-testid="stHeader"] {
+    background: rgba(10, 15, 12, 0.65) !important;
+}
+
+[data-testid="stToolbar"] {
+    background: transparent !important;
+}
+
+[data-testid="stDecoration"] {
+    background: transparent !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
