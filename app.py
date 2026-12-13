@@ -256,26 +256,73 @@ footer {
 
 # ---------------- LOAD MODEL ----------------
 # PUBLIC LANDING PAGE
+# PUBLIC LANDING PAGE
 if "show_app" not in st.session_state:
     st.session_state.show_app = False
 
 if not st.session_state.show_app:
 
     st.markdown("""
-        <div style="text-align:center; padding:65px 15px 25px;">
-            <h1 style="font-size:48px; color:#00D4FF;">
-                🚨 AI THERMAL RESCUE
-            </h1>
-            <h3 style="color:white;">
-                AI-Powered Human Detection Using Thermal Images
-            </h3>
-            <p style="font-size:18px; color:#B8C7D9; max-width:750px;
-                      margin:auto;">
-                An intelligent rescue-support system that analyzes
-                thermal images to identify people in challenging
-                environments and support search-and-rescue operations.
-            </p>
+    <div style="
+        background: linear-gradient(110deg, #101B14, #26382B, #111A14);
+        padding: 65px 45px;
+        border: 1px solid #536448;
+        border-left: 6px solid #D89432;
+        border-radius: 12px;
+        text-align: left;
+        margin-top: 20px;
+    ">
+
+        <div style="
+            color: #E5A343;
+            font-size: 14px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        ">
+            SEARCH & RESCUE OPERATIONS SYSTEM
         </div>
+
+        <h1 style="
+            color: #FFFFFF;
+            font-size: 52px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        ">
+            AI THERMAL RESCUE
+        </h1>
+
+        <h3 style="
+            color: #E5A343;
+            font-size: 23px;
+            font-weight: 500;
+        ">
+            DETECT • ANALYZE • SUPPORT RESCUE
+        </h3>
+
+        <p style="
+            color: #D0D8CC;
+            font-size: 17px;
+            max-width: 720px;
+            line-height: 1.8;
+            margin-top: 22px;
+        ">
+            An AI-powered thermal imaging platform designed to assist
+            search-and-rescue operations by identifying people in
+            challenging and partially occluded environments.
+        </p>
+
+        <div style="
+            margin-top: 35px;
+            color: #B9C5B2;
+            font-size: 13px;
+            letter-spacing: 2px;
+        ">
+            THERMAL INTELLIGENCE &nbsp; | &nbsp;
+            HUMAN DETECTION &nbsp; | &nbsp;
+            RESCUE SUPPORT
+        </div>
+
+    </div>
     """, unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -283,18 +330,28 @@ if not st.session_state.show_app:
     col1, col2, col3 = st.columns([1, 2, 1])
 
     with col2:
-        if st.button("🚀 Explore AI Thermal Rescue", use_container_width=True):
+        if st.button("ENTER RESCUE OPERATIONS  →", use_container_width=True):
             st.session_state.show_app = True
             st.rerun()
 
     st.markdown("""
-        <div style="text-align:center; padding:35px;">
-            <h3 style="color:#00D4FF;">Our Key Features</h3>
-            <p style="color:#B8C7D9;">
-                Human Detection | Batch Image Analysis |
-                Thermal Visualization | Mission Reports
-            </p>
-        </div>
+    <div style="
+        text-align: center;
+        padding: 30px 10px;
+        border-top: 1px solid #465641;
+        margin-top: 35px;
+    ">
+        <h3 style="color: #E5A343;">OPERATIONAL CAPABILITIES</h3>
+        <p style="color: #C5CCBF;">
+            HUMAN DETECTION &nbsp; • &nbsp;
+            BATCH ANALYSIS &nbsp; • &nbsp;
+            THERMAL VISUALIZATION &nbsp; • &nbsp;
+            MISSION REPORTS
+        </p>
+        <p style="color: #788675; font-size: 12px;">
+            AI THERMAL RESCUE | SEARCH & RESCUE SUPPORT PLATFORM
+        </p>
+    </div>
     """, unsafe_allow_html=True)
 
     st.stop()
