@@ -342,6 +342,165 @@ h1, h2, h3 {
     border: 1px solid #F1B34D !important;
 }
 
+/* ===== AI THERMAL RESCUE - COMPLETE UI STYLE ===== */
+
+/* FONT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* TEXT */
+h1, h2, h3, h4 {
+    color: #F3EBDD !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.4px;
+}
+
+p, label, span, li {
+    color: #D5DCCF;
+}
+
+small, [data-testid="stCaptionContainer"] {
+    color: #B8C2B2 !important;
+}
+
+/* ALL INPUT FIELDS */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stDateInput input,
+[data-baseweb="input"] input {
+    background-color: #202C23 !important;
+    color: #F5F1E8 !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 7px !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stNumberInput input:focus,
+[data-baseweb="input"] input:focus {
+    border: 1px solid #E6A23C !important;
+    box-shadow: 0 0 0 1px #E6A23C !important;
+}
+
+/* DROPDOWNS */
+[data-baseweb="select"] > div {
+    background-color: #202C23 !important;
+    border-color: #596B50 !important;
+    color: #F5F1E8 !important;
+}
+
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background-color: #202C23 !important;
+}
+
+[role="option"] {
+    color: #F5F1E8 !important;
+}
+
+/* RADIO BUTTONS */
+[data-testid="stRadio"] label {
+    color: #D5DCCF !important;
+}
+
+[data-testid="stRadio"] [role="radio"] {
+    accent-color: #E6A23C !important;
+}
+
+[data-testid="stRadio"] [role="radio"][aria-checked="true"] {
+    color: #F0B34D !important;
+}
+
+/* CHECKBOXES */
+[data-testid="stCheckbox"] label {
+    color: #D5DCCF !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #D89432 !important;
+}
+
+/* SLIDERS */
+[data-testid="stSlider"] [role="slider"] {
+    background-color: #E6A23C !important;
+}
+
+/* ALL BUTTONS */
+.stButton button,
+.stDownloadButton button,
+[data-testid="stFormSubmitButton"] button {
+    background: linear-gradient(110deg, #A9651D, #D89432) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #E6A23C !important;
+    border-radius: 7px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    transition: 0.2s ease;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background: #F0B34D !important;
+    color: #151A14 !important;
+}
+
+/* SIDEBAR NAVIGATION */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #111A14, #1C281E) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    color: #D5DCCF !important;
+    font-weight: 500 !important;
+}
+
+/* TABS */
+.stTabs [data-baseweb="tab"] {
+    color: #D5DCCF !important;
+    font-weight: 600 !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #F0B34D !important;
+    border-bottom-color: #D89432 !important;
+}
+
+/* ALERTS */
+[data-testid="stAlert"] {
+    background: #202C23 !important;
+    border: 1px solid #596B50 !important;
+    border-radius: 8px !important;
+}
+
+/* FILE UPLOADER */
+[data-testid="stFileUploader"] {
+    background: #1C2920 !important;
+    border: 1px dashed #D89432 !important;
+    border-radius: 8px !important;
+}
+
+/* TABLES */
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    border: 1px solid #465641 !important;
+    border-radius: 8px !important;
+}
+
+/* LINKS */
+a {
+    color: #F0B34D !important;
+}
+
+/* FOCUS */
+*:focus-visible {
+    outline-color: #E6A23C !important;
+}
+
 /* End of CSS */
 </style>
 
