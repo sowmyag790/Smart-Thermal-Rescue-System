@@ -437,6 +437,49 @@ hr {
 footer {
     visibility: hidden;
 }
+/* =========================================
+   DARK GLASS DESIGN - AI THERMAL RESCUE
+   ========================================= */
+
+/* MAIN GLASS PANELS */
+.hero,
+.metric-card,
+[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stExpander"],
+[data-testid="stFileUploader"] {
+    background: rgba(29, 36, 31, 0.92) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(130, 144, 113, 0.35) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* METRIC CARDS */
+.metric-card {
+    background: rgba(38, 45, 39, 0.92) !important;
+}
+
+/* HERO SECTION */
+.hero {
+    background: rgba(25, 34, 28, 0.94) !important;
+}
+
+/* GLASS CONTAINER HOVER */
+.metric-card:hover {
+    border-color: #829071 !important;
+    transform: translateY(-2px);
+}
+
+/* READABLE TEXT */
+.hero h1,
+.metric-card .metric-value {
+    color: #F5F1E8 !important;
+}
+
+p, label, span {
+    text-shadow: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
