@@ -500,6 +500,18 @@ p, label, span {
 [data-testid="stDecoration"] {
     background: transparent !important;
 }
+/* HIDE STREAMLIT CLOUD TOOLBAR */
+[data-testid="stToolbar"] {
+    display: none !important;
+}
+
+[data-testid="stHeaderActionElements"] {
+    display: none !important;
+}
+
+#MainMenu {
+    display: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
